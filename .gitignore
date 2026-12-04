@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
