@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 1260 720"><rect width="100%" height="100%" fill="white"/><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M1,1 L11,6 L1,11" fill="none" stroke="#2B2B2B" stroke-width="1.4"/></marker>
+<marker id="filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M0,1 L11,6 L0,11 z" fill="#2B2B2B"/></marker>
+<marker id="hollow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M1,1 L13,7 L1,13 z" fill="white" stroke="#2B2B2B" stroke-width="1.2"/></marker>
+</defs><polygon points="40,60 56,44 816,44 800,60" fill="#E3E8F0" stroke="#2B2B2B" stroke-width="1.4"/>
+<polygon points="800,60 816,44 816,644 800,660" fill="#D5DCE7" stroke="#2B2B2B" stroke-width="1.4"/>
+<rect x="40" y="60" width="760" height="600" rx="0" fill="#F4F6FA" stroke="#2B2B2B" stroke-width="1.4"/>
+<text x="54" y="80" font-family="DejaVu Sans" font-size="10" text-anchor="start" font-weight="normal" fill="#2B2B2B">«device»</text>
+<text x="54" y="98" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold" fill="#2B2B2B">User's Computer</text>
+<text x="54" y="114" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B" font-style="italic">any PC that can run Java 17 or newer</text>
+<rect x="70" y="150" width="230" height="130" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="82" y="168" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">«executionEnvironment»</text>
+<text x="82" y="185" font-family="DejaVu Sans" font-size="12" text-anchor="start" font-weight="bold" fill="#2B2B2B">Terminal / Console</text>
+<text x="82" y="201" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B" font-style="italic">used by the customer or the admin</text>
+<text x="185" y="232.14999999999998" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">text menus and prompts</text>
+<text x="185" y="244.49999999999997" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">keyboard input (UTF-8)</text>
+<rect x="380" y="120" width="390" height="515" rx="0" fill="#FBFCFE" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="392" y="138" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">«executionEnvironment»</text>
+<text x="392" y="155" font-family="DejaVu Sans" font-size="12" text-anchor="start" font-weight="bold" fill="#2B2B2B">Java Runtime Environment</text>
+<text x="392" y="171" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B" font-style="italic">JVM, Java SE 17+ (maven.compiler.release = 17)</text>
+<rect x="405" y="190" width="340" height="100" rx="0" fill="#FFF8E7" stroke="#2B2B2B" stroke-width="1.3"/>
+<path d="M721,198 h10 l5,5 v15 h-15 z M731,198 v5 h5" fill="white" stroke="#2B2B2B" stroke-width="1"/>
+<text x="575.0" y="208" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«artifact»</text>
+<text x="575.0" y="225" font-family="DejaVu Sans" font-size="12" text-anchor="middle" font-weight="bold" fill="#2B2B2B">online-shop-1.0-SNAPSHOT.jar</text>
+<text x="575.0" y="242" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">built by Maven (packaging = jar)</text>
+<text x="575.0" y="256" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">started with:  java -jar online-shop-1.0-SNAPSHOT.jar</text>
+<rect x="405" y="320" width="340" height="70" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="575" y="338" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«deployment spec»</text>
+<text x="575" y="355" font-family="DejaVu Sans" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B">META-INF/MANIFEST.MF</text>
+<text x="575" y="372" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">Main-Class: org.example.Main</text>
+<polyline points="575,320 575,290" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="405" y="420" width="340" height="195" rx="0" fill="#F1F1F1" stroke="#2B2B2B" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="575" y="440" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">JVM heap (one process, no database)</text>
+<text x="575" y="485.09999999999997" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">In-memory repositories (LinkedHashMap):</text>
+<text x="575" y="497.45" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">users, categories, products, carts,</text>
+<text x="575" y="509.79999999999995" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">orders, payment attempts</text>
+<text x="575" y="522.15" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B"></text>
+<text x="575" y="534.5" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">SimulatedPaymentGateway runs in the same process;</text>
+<text x="575" y="546.8499999999999" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">no network connection to a real bank.</text>
+<text x="575" y="559.1999999999999" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B"></text>
+<text x="575" y="571.55" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">All data is lost when the program exits.</text>
+<polyline points="300,215 380,215" fill="none" stroke="#2B2B2B" stroke-width="1.6"/>
+<rect x="298.43" y="195.5" width="83.14" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="340" y="205" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">stdin / stdout</text>
+<rect x="950" y="95" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="111" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="126" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Composition Root</text>
+<polyline points="745,240 860,240 860,115.0 950,115.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="170" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="186" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="201" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Console UI</text>
+<polyline points="745,240 860,240 860,190.0 950,190.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="245" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="261" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="276" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Application Services</text>
+<polyline points="745,240 860,240 860,265.0 950,265.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="320" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="336" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="351" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Domain Model</text>
+<polyline points="745,240 860,240 860,340.0 950,340.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="395" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="411" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="426" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">In-Memory Persistence</text>
+<polyline points="745,240 860,240 860,415.0 950,415.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="470" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="486" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="501" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Password Hashing</text>
+<polyline points="745,240 860,240 860,490.0 950,490.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="950" y="545" width="250" height="40" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="1075.0" y="561" font-family="DejaVu Sans" font-size="9" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«component»</text>
+<text x="1075.0" y="576" font-family="DejaVu Sans" font-size="11" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Payment Gateway</text>
+<polyline points="745,240 860,240 860,565.0 950,565.0" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="769.45" y="222.5" width="61.099999999999994" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="800" y="232" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«manifest»</text>
+<text x="630" y="700" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B" font-style="italic">The jar is deployed on (runs inside) the JRE of the user's computer. Components are those of the component diagram.</text></svg>

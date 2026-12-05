@@ -1,0 +1,40 @@
+digraph "catalog" {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, nodesep=0.3, ranksep=0.6,
+         splines=true, pad=0.3, newrank=true, bgcolor="white" ];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+  "CatalogService";
+  subgraph "cluster_cat" {
+    label=<<B>package org.example.service.catalog</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#3A8F84"; bgcolor="#FBFEFD";
+    "ProductFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#E8E8E8" CELLPADDING="5"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I><B>ProductFilter</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFFFF">+ matches(p : Product) : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ProductSortStrategy" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#E8E8E8" CELLPADDING="5"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I><B>ProductSortStrategy</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFFFF">+ name() : String<BR ALIGN="LEFT"/>+ comparator() : Comparator&lt;Product&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "CategoryFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>CategoryFilter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">- categoryId : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ CategoryFilter(c : Category)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "PriceRangeFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>PriceRangeFilter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">- minPrice : Optional&lt;Money&gt;<BR ALIGN="LEFT"/>- maxPrice : Optional&lt;Money&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ PriceRangeFilter(min, max)  {min &lt;= max}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "BrandFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>BrandFilter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">- brand : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "MinimumRatingFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>MinimumRatingFilter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">- minimum : Rating<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "InStockFilter" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>InStockFilter</B></TD></TR></TABLE>>];
+    "CheapestFirst" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>CheapestFirst</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ name() : String  {"CHEAPEST"}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "MostExpensiveFirst" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>MostExpensiveFirst</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ name() : String  {"MOST_EXPENSIVE"}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "NewestFirst" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>NewestFirst</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ name() : String  {"NEWEST"}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "MostPopularFirst" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>MostPopularFirst</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ name() : String  {"MOST_POPULAR"}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "HighestRatedFirst" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#CDE9E5" CELLPADDING="5"><B>HighestRatedFirst</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EEF7F6">+ name() : String  {"HIGHEST_RATED"}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  "CatalogService" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#C9DDF3" CELLPADDING="5"><B>CatalogService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#EAF2FB">+ filterProducts(filters : List&lt;ProductFilter&gt;) : List&lt;Product&gt;<BR ALIGN="LEFT"/>+ sortProducts(s : ProductSortStrategy) : List&lt;Product&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "CatalogService" -> "ProductFilter" [arrowhead=vee, style=dashed, label="«use»", fontsize=9];
+  "CatalogService" -> "ProductSortStrategy" [arrowhead=vee, style=dashed, label="«use»", fontsize=9];
+  "ProductFilter" -> "CategoryFilter" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductFilter" -> "PriceRangeFilter" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductFilter" -> "BrandFilter" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductFilter" -> "MinimumRatingFilter" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductFilter" -> "InStockFilter" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductSortStrategy" -> "CheapestFirst" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductSortStrategy" -> "MostExpensiveFirst" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductSortStrategy" -> "NewestFirst" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductSortStrategy" -> "MostPopularFirst" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  "ProductSortStrategy" -> "HighestRatedFirst" [dir=back, arrowtail=onormal, style=dashed, arrowsize=1.1];
+  { rank=same; ProductFilter; ProductSortStrategy; }
+  { rank=same; CategoryFilter; PriceRangeFilter; BrandFilter; MinimumRatingFilter; InStockFilter; }
+  { rank=same; CheapestFirst; MostExpensiveFirst; NewestFirst; MostPopularFirst; HighestRatedFirst; }
+  CategoryFilter -> CheapestFirst [style=invis]; InStockFilter -> HighestRatedFirst [style=invis];
+  PriceRangeFilter -> MostExpensiveFirst [style=invis]; MinimumRatingFilter -> MostPopularFirst [style=invis];
+}
