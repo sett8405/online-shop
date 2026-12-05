@@ -8,6 +8,7 @@ import org.example.model.OrderStatus;
 import org.example.model.PaymentAttempt;
 import org.example.model.PaymentResult;
 import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.OrderPaymentHandler;
 import org.example.service.port.PaymentAttemptRepository;
 import org.example.service.port.PaymentGateway;
 
@@ -18,12 +19,12 @@ import org.example.service.port.PaymentGateway;
 public class PaymentService {
 
     private final PaymentAttemptRepository attempts;
-    private final OrderService orders;
+    private final OrderPaymentHandler orders;
     private final PaymentGateway gateway;
     private final PaymentResultVerifier verifier;
     private final CurrentUserProvider currentUser;
 
-    public PaymentService(PaymentAttemptRepository attempts, OrderService orders,
+    public PaymentService(PaymentAttemptRepository attempts, OrderPaymentHandler orders,
                           PaymentGateway gateway, PaymentResultVerifier verifier,
                           CurrentUserProvider currentUser) {
         this.attempts = attempts;

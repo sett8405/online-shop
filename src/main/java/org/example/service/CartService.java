@@ -6,6 +6,7 @@ import org.example.model.CartItem;
 import org.example.model.Money;
 import org.example.model.Product;
 import org.example.model.Quantity;
+import org.example.service.port.CartReader;
 import org.example.service.port.CartRepository;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.ProductRepository;
@@ -14,7 +15,7 @@ import org.example.service.port.ProductRepository;
  * Manages the cart of the logged-in customer. Each customer has at most one cart.
  * Adding to the cart does not reserve stock.
  */
-public class CartService {
+public class CartService implements CartReader {
 
     private final CartRepository carts;
     private final ProductRepository products;
@@ -30,9 +31,7 @@ public class CartService {
     /**
      * Returns a copy of the logged-in customer's cart. An empty cart is created the first time.
      */
-    /**
-     * Returns a copy of the logged-in customer's cart. An empty cart is created the first time.
-     */
+    @Override
     public Cart getCart() {
         return DefensiveCopies.copyOf(cartOfCurrentCustomer());
     }

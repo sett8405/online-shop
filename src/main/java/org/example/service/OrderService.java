@@ -12,26 +12,29 @@ import org.example.model.OrderItem;
 import org.example.model.OrderStatus;
 import org.example.model.Product;
 import org.example.model.SavedAddress;
+import org.example.service.port.CartReader;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.CustomerAddressBook;
+import org.example.service.port.OrderPaymentHandler;
 import org.example.service.port.OrderRepository;
 import org.example.service.port.ProductRepository;
+import org.example.service.port.PurchaseHistory;
 import org.example.service.port.StockRecorder;
 
 /**
  * Manages the orders of the logged-in customer: checkout, the shipping address, order history
  * and completing a confirmed payment. Every order returned is an independent copy.
  */
-public class OrderService {
+public class OrderService implements OrderPaymentHandler, PurchaseHistory {
 
     private final OrderRepository orders;
-    private final CartService cart;
+    private final CartReader cart;
     private final ProductRepository products;
     private final StockRecorder stock;
     private final CustomerAddressBook addressBook;
     private final CurrentUserProvider currentUser;
 
-    public OrderService(OrderRepository orders, CartService cart, ProductRepository products,
+    public OrderService(OrderRepository orders, CartReader cart, ProductRepository products,
                         StockRecorder stock, CustomerAddressBook addressBook,
                         CurrentUserProvider currentUser) {
         this.orders = orders;
@@ -110,18 +113,12 @@ public class OrderService {
         return result;
     }
 
-    /**
-     * Returns a copy of one of the logged-in customer's orders.
-     *
-     * @throws IllegalArgumentException if the order does not belong to the customer
-     */
+    @Override
     public Order getOrderDetails(String orderId) {
         return DefensiveCopies.copyOf(getOwnedOrder(orderId));
     }
 
-    /**
-     * Returns true if the customer has a paid order that contains the product.
-     */
+    @Override
     public boolean hasPurchased(String customerId, String productId) {
         for (Order order : orders.findAll()) {
             if (order.customerId().equals(customerId) && order.status() == OrderStatus.PAID
@@ -137,13 +134,7 @@ public class OrderService {
      * The stock is checked again first, so nothing changes if a product is no longer available.
      * Called only by the payment service.
      */
-    /**
-     * Marks an order as paid and decreases the stock of its products exactly once.
-     * The stock is checked again first, so nothing changes if a product is no longer available.
-     * Called only by {@link PaymentService}.
-     *
-     * @throws IllegalStateException if the order is not payable or the stock is not enough
-     */
+    @Override
     public void completePayment(String orderId, String paymentId, Money amount) {
         Order order = orders.findById(orderId)
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));

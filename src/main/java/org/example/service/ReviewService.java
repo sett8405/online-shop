@@ -8,6 +8,7 @@ import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.ProductRepository;
+import org.example.service.port.PurchaseHistory;
 
 /**
  * Lets customers who bought a product review and rate it, and shows the reviews publicly.
@@ -15,10 +16,10 @@ import org.example.service.port.ProductRepository;
 public class ReviewService {
 
     private final ProductRepository products;
-    private final OrderService purchases;
+    private final PurchaseHistory purchases;
     private final CurrentUserProvider currentUser;
 
-    public ReviewService(ProductRepository products, OrderService purchases,
+    public ReviewService(ProductRepository products, PurchaseHistory purchases,
                          CurrentUserProvider currentUser) {
         this.products = products;
         this.purchases = purchases;
