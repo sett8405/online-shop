@@ -120,34 +120,6 @@ public class OrderService {
     }
 
     /**
-     * Returns copies of all orders. Admin only.
-     */
-    public List<Order> getAllOrders() {
-        currentUser.requireAdminId();
-        List<Order> result = new ArrayList<>();
-        for (Order order : orders.findAll()) {
-            result.add(DefensiveCopies.copyOf(order));
-        }
-        return result;
-    }
-
-    /**
-     * Returns copies of the orders with {@code status}. Admin only.
-     */
-    public List<Order> filterOrdersByStatus(OrderStatus status) {
-        if (status == null) {
-            throw new IllegalArgumentException("Order status is required.");
-        }
-        List<Order> result = new ArrayList<>();
-        for (Order order : getAllOrders()) {
-            if (order.status() == status) {
-                result.add(order);
-            }
-        }
-        return result;
-    }
-
-    /**
      * Returns true if the customer has a paid order that contains the product.
      */
     public boolean hasPurchased(String customerId, String productId) {

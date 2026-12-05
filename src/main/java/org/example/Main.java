@@ -23,6 +23,7 @@ import org.example.service.CartService;
 import org.example.service.CatalogService;
 import org.example.service.CategoryService;
 import org.example.service.InventoryService;
+import org.example.service.OrderManagementService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentResultVerifier;
@@ -80,6 +81,8 @@ public class Main {
         CartService carts = new CartService(cartRepository, productRepository, authentication);
         OrderService orders = new OrderService(orderRepository, carts, productRepository,
                 inventory, addresses, authentication);
+        OrderManagementService orderManagement =
+                new OrderManagementService(orderRepository, authentication);
         PaymentResultVerifier verifier = new PaymentResultVerifier(gateway, attemptRepository);
         PaymentService payments = new PaymentService(attemptRepository, orders, gateway,
                 verifier, authentication);
@@ -92,8 +95,8 @@ public class Main {
                 new HighestRatedFirst());
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
-                categories, catalog, inventory, productManagement, carts, orders, payments, reviews,
-                sortStrategies);
+                categories, catalog, inventory, productManagement, carts, orders,
+                orderManagement, payments, reviews, sortStrategies);
     }
 
     private static void loadInitialData(AccountService accounts,
