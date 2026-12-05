@@ -15,6 +15,8 @@ import org.example.model.PhoneNumber;
 import org.example.model.SavedAddress;
 import org.example.model.User;
 import org.example.model.UserRole;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.CustomerAddressBook;
 import org.example.service.port.PasswordHasher;
 import org.example.service.port.UserRepository;
 
@@ -22,7 +24,7 @@ import org.example.service.port.UserRepository;
  * Manages accounts, the login session, profiles, password recovery and saved addresses.
  * Users are stored in memory; the logged-in user is the current session.
  */
-public class UserService {
+public class UserService implements CurrentUserProvider, CustomerAddressBook {
 
     private static final Duration RESET_CODE_VALIDITY = Duration.ofMinutes(5);
     private static final int RESET_CODE_BOUND = 1_000_000;
@@ -185,8 +187,14 @@ public class UserService {
     /**
      * Returns copies of the logged-in customer's addresses.
      */
+    @Override
     public List<SavedAddress> getAddresses() {
         return new ArrayList<>(requireCustomer().addresses().values());
+    }
+
+    @Override
+    public String requireUserId() {
+        return requireCurrentUser().id();
     }
 
     /**
@@ -194,6 +202,7 @@ public class UserService {
      *
      * @throws IllegalStateException if nobody is logged in or the user is not a customer
      */
+    @Override
     public String requireCustomerId() {
         return requireCustomer().id();
     }
@@ -203,6 +212,7 @@ public class UserService {
      *
      * @throws IllegalStateException if nobody is logged in or the user is not an admin
      */
+    @Override
     public String requireAdminId() {
         User user = requireCurrentUser();
         if (user.role() != UserRole.ADMIN) {

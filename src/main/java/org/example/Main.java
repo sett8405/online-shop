@@ -39,7 +39,7 @@ public class Main {
         CategoryService categories = new CategoryService();
         ProductService products = new ProductService(users, categories);
         CartService carts = new CartService(users, products);
-        OrderService orders = new OrderService(users, carts, products);
+        OrderService orders = new OrderService(users, users, carts, products);
         PaymentService payments =
                 new PaymentService(users, orders, new SimulatedPaymentGateway());
         ReviewService reviews = new ReviewService(users, products, orders);
