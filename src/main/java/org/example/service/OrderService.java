@@ -16,6 +16,8 @@ import org.example.model.Product;
 import org.example.model.SavedAddress;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.CustomerAddressBook;
+import org.example.service.port.ProductRepository;
+import org.example.service.port.StockRecorder;
 
 /**
  * Manages checkout, the shipping address, order history and order management by the admin.
@@ -27,15 +29,17 @@ public class OrderService {
     private final CurrentUserProvider currentUser;
     private final CustomerAddressBook addressBook;
     private final CartService carts;
-    private final ProductService products;
+    private final ProductRepository products;
+    private final StockRecorder stock;
 
     public OrderService(CurrentUserProvider currentUser, CustomerAddressBook addressBook,
-                        CartService carts, ProductService products) {
+                        CartService carts, ProductRepository products, StockRecorder stock) {
         this.orders = new LinkedHashMap<>();
         this.currentUser = currentUser;
         this.addressBook = addressBook;
         this.carts = carts;
         this.products = products;
+        this.stock = stock;
     }
 
     /**
@@ -53,7 +57,7 @@ public class OrderService {
         }
         List<OrderItem> items = new ArrayList<>();
         for (CartItem cartItem : cart.items().values()) {
-            Product product = products.findProduct(cartItem.productId());
+            Product product = products.getById(cartItem.productId());
             if (!product.canFulfill(cartItem.quantity())) {
                 throw new IllegalStateException(product.name()
                         + " is not available in the requested quantity.");
@@ -169,14 +173,14 @@ public class OrderService {
             throw new IllegalArgumentException("Order not found: " + orderId);
         }
         for (OrderItem item : order.items()) {
-            if (!products.findProduct(item.productId()).canFulfill(item.quantity())) {
+            if (!products.getById(item.productId()).canFulfill(item.quantity())) {
                 throw new IllegalStateException(item.productName()
                         + " is no longer available in the ordered quantity.");
             }
         }
         order.markPaid(paymentId, amount, LocalDateTime.now());
         for (OrderItem item : order.items()) {
-            products.recordSale(item.productId(), item.quantity(), order.customerId());
+            stock.recordSale(item.productId(), item.quantity(), order.customerId());
         }
     }
 

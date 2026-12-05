@@ -7,6 +7,7 @@ import org.example.model.Product;
 import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductRepository;
 
 /**
  * Lets customers who bought a product review and rate it, and shows the reviews publicly.
@@ -14,10 +15,10 @@ import org.example.service.port.CurrentUserProvider;
 public class ReviewService {
 
     private final CurrentUserProvider currentUser;
-    private final ProductService products;
+    private final ProductRepository products;
     private final OrderService orders;
 
-    public ReviewService(CurrentUserProvider currentUser, ProductService products,
+    public ReviewService(CurrentUserProvider currentUser, ProductRepository products,
                          OrderService orders) {
         this.currentUser = currentUser;
         this.products = products;
@@ -32,7 +33,7 @@ public class ReviewService {
      */
     public PublicReviewView submitReview(String productId, String text) {
         String customerId = currentUser.requireCustomerId();
-        Product product = products.findProduct(productId);
+        Product product = products.getById(productId);
         requirePurchase(customerId, productId);
         String id = productId + "-R" + (product.reviews().size() + 1);
         Review review = new Review(id, customerId, text, LocalDateTime.now());
@@ -46,7 +47,7 @@ public class ReviewService {
      */
     public void rateProduct(String productId, int score) {
         String customerId = currentUser.requireCustomerId();
-        Product product = products.findProduct(productId);
+        Product product = products.getById(productId);
         Rating rating = new Rating(score);
         requirePurchase(customerId, productId);
         product.rate(customerId, rating);
@@ -57,7 +58,7 @@ public class ReviewService {
      */
     public List<PublicReviewView> getReviews(String productId) {
         List<PublicReviewView> result = new ArrayList<>();
-        for (Review review : products.findProduct(productId).reviews()) {
+        for (Review review : products.getById(productId).reviews()) {
             result.add(toView(review));
         }
         return result;

@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
+import org.example.infrastructure.InMemoryCategoryRepository;
+import org.example.infrastructure.InMemoryProductRepository;
 import org.example.infrastructure.InMemoryUserRepository;
 import org.example.infrastructure.Sha256PasswordHasher;
 import org.example.model.Category;
@@ -14,14 +16,24 @@ import org.example.service.AccountService;
 import org.example.service.AddressService;
 import org.example.service.AuthenticationService;
 import org.example.service.CartService;
+import org.example.service.CatalogService;
 import org.example.service.CategoryService;
+import org.example.service.InventoryService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
-import org.example.service.ProductService;
+import org.example.service.ProductManagementService;
 import org.example.service.ReviewService;
 import org.example.service.SimulatedPaymentGateway;
+import org.example.service.catalog.CheapestFirst;
+import org.example.service.catalog.HighestRatedFirst;
+import org.example.service.catalog.MostExpensiveFirst;
+import org.example.service.catalog.MostPopularFirst;
+import org.example.service.catalog.NewestFirst;
+import org.example.service.catalog.ProductSortStrategy;
+import org.example.service.port.CategoryRepository;
 import org.example.service.port.PasswordHasher;
+import org.example.service.port.ProductRepository;
 import org.example.service.port.UserRepository;
 
 public class Main {
@@ -45,24 +57,36 @@ public class Main {
         AccountService accounts = new AccountService(userRepository, hasher, authentication);
         PasswordRecoveryService recovery = new PasswordRecoveryService(userRepository, hasher);
         AddressService addresses = new AddressService(userRepository, authentication);
-        CategoryService categories = new CategoryService();
-        ProductService products = new ProductService(authentication, categories);
-        CartService carts = new CartService(authentication, products);
-        OrderService orders = new OrderService(authentication, addresses, carts, products);
+        ProductRepository productRepository = new InMemoryProductRepository();
+        CategoryRepository categoryRepository = new InMemoryCategoryRepository();
+        CategoryService categories = new CategoryService(categoryRepository);
+        CatalogService catalog = new CatalogService(productRepository, categoryRepository);
+        InventoryService inventory = new InventoryService(productRepository, authentication);
+        ProductManagementService productManagement =
+                new ProductManagementService(productRepository, categoryRepository,
+                        authentication);
+        CartService carts = new CartService(authentication, productRepository);
+        OrderService orders = new OrderService(authentication, addresses, carts,
+                productRepository, inventory);
         PaymentService payments =
                 new PaymentService(authentication, orders, new SimulatedPaymentGateway());
-        ReviewService reviews = new ReviewService(authentication, products, orders);
+        ReviewService reviews = new ReviewService(authentication, productRepository, orders);
 
-        loadInitialData(accounts, authentication, categories, products);
+        loadInitialData(accounts, authentication, categories, productManagement);
 
+        List<ProductSortStrategy> sortStrategies = List.of(new CheapestFirst(),
+                new MostExpensiveFirst(), new NewestFirst(), new MostPopularFirst(),
+                new HighestRatedFirst());
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
-                categories, products, carts, orders, payments, reviews);
+                categories, catalog, inventory, productManagement, carts, orders, payments, reviews,
+                sortStrategies);
     }
 
     private static void loadInitialData(AccountService accounts,
                                         AuthenticationService authentication,
-                                        CategoryService categories, ProductService products) {
+                                        CategoryService categories,
+                                        ProductManagementService products) {
         accounts.registerAdmin(Optional.of(ADMIN_EMAIL), Optional.of("09120000000"),
                 ADMIN_PASSWORD);
         accounts.register(Optional.of(CUSTOMER_EMAIL), Optional.of("09121111111"),
