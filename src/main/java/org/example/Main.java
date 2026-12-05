@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
+import org.example.infrastructure.InMemoryCategoryRepository;
+import org.example.infrastructure.InMemoryProductRepository;
 import org.example.infrastructure.InMemoryUserRepository;
 import org.example.infrastructure.Sha256PasswordHasher;
 import org.example.model.Category;
@@ -21,7 +23,9 @@ import org.example.service.PaymentService;
 import org.example.service.ProductService;
 import org.example.service.ReviewService;
 import org.example.service.SimulatedPaymentGateway;
+import org.example.service.port.CategoryRepository;
 import org.example.service.port.PasswordHasher;
+import org.example.service.port.ProductRepository;
 import org.example.service.port.UserRepository;
 
 public class Main {
@@ -45,8 +49,11 @@ public class Main {
         AccountService accounts = new AccountService(userRepository, hasher, authentication);
         PasswordRecoveryService recovery = new PasswordRecoveryService(userRepository, hasher);
         AddressService addresses = new AddressService(userRepository, authentication);
-        CategoryService categories = new CategoryService();
-        ProductService products = new ProductService(authentication, categories);
+        ProductRepository productRepository = new InMemoryProductRepository();
+        CategoryRepository categoryRepository = new InMemoryCategoryRepository();
+        CategoryService categories = new CategoryService(categoryRepository);
+        ProductService products =
+                new ProductService(productRepository, categoryRepository, authentication);
         CartService carts = new CartService(authentication, products);
         OrderService orders = new OrderService(authentication, addresses, carts, products);
         PaymentService payments =

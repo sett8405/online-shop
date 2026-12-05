@@ -3,7 +3,6 @@ package org.example.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,7 +15,9 @@ import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.model.StockChange;
 import org.example.model.StockChangeType;
+import org.example.service.port.CategoryRepository;
 import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductRepository;
 
 /**
  * Manages the product catalog: browsing, search, filter, sort, inventory and product
@@ -27,19 +28,20 @@ public class ProductService {
 
     private static final int MAX_SEARCH_LENGTH = 100;
 
-    private final Map<String, Product> products;
+    private final ProductRepository products;
+    private final CategoryRepository categories;
     private final CurrentUserProvider currentUser;
-    private final CategoryService categories;
 
-    public ProductService(CurrentUserProvider currentUser, CategoryService categories) {
-        this.products = new LinkedHashMap<>();
-        this.currentUser = currentUser;
+    public ProductService(ProductRepository products, CategoryRepository categories,
+                          CurrentUserProvider currentUser) {
+        this.products = products;
         this.categories = categories;
+        this.currentUser = currentUser;
     }
 
     public List<Product> getActiveProducts() {
         List<Product> result = new ArrayList<>();
-        for (Product product : products.values()) {
+        for (Product product : products.findAll()) {
             if (product.active()) {
                 result.add(copyOf(product));
             }
@@ -93,7 +95,7 @@ public class ProductService {
     public List<Product> filterProducts(Optional<String> categoryId, Optional<Money> minPrice,
                                         Optional<Money> maxPrice, Optional<String> brand,
                                         Optional<Rating> minRating, boolean onlyInStock) {
-        categoryId.ifPresent(categories::getCategory);
+        categoryId.ifPresent(categories::getById);
         if (minPrice.isPresent() && maxPrice.isPresent()
                 && minPrice.get().compareTo(maxPrice.get()) > 0) {
             throw new IllegalArgumentException("Minimum price cannot be more than maximum price.");
@@ -134,7 +136,7 @@ public class ProductService {
      * @throws IllegalArgumentException if the category does not exist or is inactive
      */
     public List<Product> getProductsByCategory(String id) {
-        Category category = categories.getCategory(id);
+        Category category = categories.getById(id);
         if (!category.isActive()) {
             throw new IllegalArgumentException("Category is not available: " + id);
         }
@@ -153,7 +155,7 @@ public class ProductService {
     public List<Product> getInventory() {
         currentUser.requireAdminId();
         List<Product> result = new ArrayList<>();
-        for (Product product : products.values()) {
+        for (Product product : products.findAll()) {
             result.add(copyOf(product));
         }
         return result;
@@ -186,11 +188,11 @@ public class ProductService {
     public Product createProduct(String name, String description, Money price, int stock,
                                  String brand, List<String> images, String categoryId) {
         currentUser.requireAdminId();
-        categories.getCategory(categoryId);
-        String id = "P-" + (products.size() + 1);
+        categories.getById(categoryId);
+        String id = "P-" + (products.count() + 1);
         Product product = new Product(id, name, description, price, stock, brand, images,
                 categoryId, true, LocalDateTime.now());
-        products.put(id, product);
+        products.save(product);
         return copyOf(product);
     }
 
@@ -202,7 +204,7 @@ public class ProductService {
                             String brand, List<String> images, String categoryId) {
         String adminId = currentUser.requireAdminId();
         Product product = findProduct(id);
-        categories.getCategory(categoryId);
+        categories.getById(categoryId);
         if (stock < 0) {
             throw new IllegalArgumentException("Stock cannot be negative.");
         }
@@ -234,11 +236,7 @@ public class ProductService {
      * @throws IllegalArgumentException if there is no such product
      */
     Product findProduct(String id) {
-        Product product = products.get(id);
-        if (product == null) {
-            throw new IllegalArgumentException("Product not found: " + id);
-        }
-        return product;
+        return products.getById(id);
     }
 
     /**
@@ -271,7 +269,7 @@ public class ProductService {
     }
 
     private String searchableText(Product product) {
-        String categoryName = categories.getCategory(product.categoryId()).name();
+        String categoryName = categories.getById(product.categoryId()).name();
         return String.join(" ", product.name(), product.description(), product.brand(),
                 categoryName).toLowerCase();
     }
