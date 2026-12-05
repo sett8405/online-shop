@@ -11,6 +11,7 @@ import org.example.model.PaymentAttempt;
 import org.example.model.PaymentResult;
 import org.example.model.PaymentStatus;
 import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.PaymentGateway;
 
 /**
  * Pays orders through the payment gateway, checks the gateway result and records every
