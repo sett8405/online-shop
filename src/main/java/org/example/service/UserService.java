@@ -1,14 +1,10 @@
 package org.example.service;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +15,7 @@ import org.example.model.PhoneNumber;
 import org.example.model.SavedAddress;
 import org.example.model.User;
 import org.example.model.UserRole;
+import org.example.service.port.PasswordHasher;
 
 /**
  * Manages accounts, the login session, profiles, password recovery and saved addresses.
@@ -26,20 +23,19 @@ import org.example.model.UserRole;
  */
 public class UserService {
 
-    private static final int MIN_PASSWORD_LENGTH = 8;
     private static final Duration RESET_CODE_VALIDITY = Duration.ofMinutes(5);
     private static final int RESET_CODE_BOUND = 1_000_000;
-    private static final int SALT_BYTES = 16;
-    private static final String HASH_SEPARATOR = ":";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final Map<String, User> users;
+    private final PasswordHasher hasher;
     private Optional<String> currentUserId;
     private final Map<String, String> resetCodes;
     private final Map<String, Instant> resetExpiry;
 
-    public UserService() {
+    public UserService(PasswordHasher hasher) {
         this.users = new LinkedHashMap<>();
+        this.hasher = hasher;
         this.currentUserId = Optional.empty();
         this.resetCodes = new LinkedHashMap<>();
         this.resetExpiry = new LinkedHashMap<>();
@@ -77,7 +73,7 @@ public class UserService {
             throw new IllegalArgumentException("Login identifier and password are required.");
         }
         Optional<User> user = findByIdentifier(identifier);
-        if (user.isEmpty() || !passwordMatches(password, user.get().passwordHash())) {
+        if (user.isEmpty() || !hasher.matches(password, user.get().passwordHash())) {
             throw new IllegalArgumentException("Login information is incorrect.");
         }
         currentUserId = Optional.of(user.get().id());
@@ -156,7 +152,8 @@ public class UserService {
         if (!expectedCode.equals(code)) {
             throw new IllegalArgumentException("The recovery code is incorrect.");
         }
-        user.changePasswordHash(hashPassword(newPassword));
+        PasswordPolicy.requireValid(newPassword);
+        user.changePasswordHash(hasher.hash(newPassword));
         forgetResetCode(user.id());
     }
 
@@ -222,8 +219,9 @@ public class UserService {
             throw new IllegalArgumentException("An e-mail or a mobile number is required.");
         }
         requireUniqueContact(newEmail, newPhone, "");
+        PasswordPolicy.requireValid(password);
         String id = "U-" + (users.size() + 1);
-        User user = new User(id, Optional.empty(), newEmail, newPhone, hashPassword(password),
+        User user = new User(id, Optional.empty(), newEmail, newPhone, hasher.hash(password),
                 role, LocalDateTime.now());
         users.put(id, user);
         return toView(user);
@@ -288,32 +286,6 @@ public class UserService {
     private void forgetResetCode(String userId) {
         resetCodes.remove(userId);
         resetExpiry.remove(userId);
-    }
-
-    private static String hashPassword(String password) {
-        if (password == null || password.length() < MIN_PASSWORD_LENGTH) {
-            throw new IllegalArgumentException(
-                    "Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
-        }
-        byte[] salt = new byte[SALT_BYTES];
-        RANDOM.nextBytes(salt);
-        String encodedSalt = Base64.getEncoder().encodeToString(salt);
-        return encodedSalt + HASH_SEPARATOR + sha256(encodedSalt + password);
-    }
-
-    private static boolean passwordMatches(String password, String storedHash) {
-        String[] parts = storedHash.split(HASH_SEPARATOR, 2);
-        return parts.length == 2 && parts[1].equals(sha256(parts[0] + password));
-    }
-
-    private static String sha256(String text) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(text.getBytes(StandardCharsets.UTF_8));
-            return Base64.getEncoder().encodeToString(hash);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 is not available.", e);
-        }
     }
 
     private static ProfileView toView(User user) {
