@@ -6,16 +6,23 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
+import org.example.infrastructure.InMemoryUserRepository;
+import org.example.infrastructure.Sha256PasswordHasher;
 import org.example.model.Category;
 import org.example.model.Money;
+import org.example.service.AccountService;
+import org.example.service.AddressService;
+import org.example.service.AuthenticationService;
 import org.example.service.CartService;
 import org.example.service.CategoryService;
 import org.example.service.OrderService;
+import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
 import org.example.service.ProductService;
 import org.example.service.ReviewService;
 import org.example.service.SimulatedPaymentGateway;
-import org.example.service.UserService;
+import org.example.service.port.PasswordHasher;
+import org.example.service.port.UserRepository;
 
 public class Main {
 
@@ -32,27 +39,33 @@ public class Main {
     }
 
     private static ShopCli buildApplication() {
-        UserService users = new UserService();
+        UserRepository userRepository = new InMemoryUserRepository();
+        PasswordHasher hasher = new Sha256PasswordHasher();
+        AuthenticationService authentication = new AuthenticationService(userRepository, hasher);
+        AccountService accounts = new AccountService(userRepository, hasher, authentication);
+        PasswordRecoveryService recovery = new PasswordRecoveryService(userRepository, hasher);
+        AddressService addresses = new AddressService(userRepository, authentication);
         CategoryService categories = new CategoryService();
-        ProductService products = new ProductService(users, categories);
-        CartService carts = new CartService(users, products);
-        OrderService orders = new OrderService(users, carts, products);
+        ProductService products = new ProductService(authentication, categories);
+        CartService carts = new CartService(authentication, products);
+        OrderService orders = new OrderService(authentication, addresses, carts, products);
         PaymentService payments =
-                new PaymentService(users, orders, new SimulatedPaymentGateway());
-        ReviewService reviews = new ReviewService(users, products, orders);
+                new PaymentService(authentication, orders, new SimulatedPaymentGateway());
+        ReviewService reviews = new ReviewService(authentication, products, orders);
 
-        loadInitialData(users, categories, products);
+        loadInitialData(accounts, authentication, categories, products);
 
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-        return new ShopCli(scanner, System.out, users, categories, products, carts, orders,
-                payments, reviews);
+        return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
+                categories, products, carts, orders, payments, reviews);
     }
 
-    private static void loadInitialData(UserService users, CategoryService categories,
-                                        ProductService products) {
-        users.registerAdmin(Optional.of(ADMIN_EMAIL), Optional.of("09120000000"),
+    private static void loadInitialData(AccountService accounts,
+                                        AuthenticationService authentication,
+                                        CategoryService categories, ProductService products) {
+        accounts.registerAdmin(Optional.of(ADMIN_EMAIL), Optional.of("09120000000"),
                 ADMIN_PASSWORD);
-        users.register(Optional.of(CUSTOMER_EMAIL), Optional.of("09121111111"),
+        accounts.register(Optional.of(CUSTOMER_EMAIL), Optional.of("09121111111"),
                 CUSTOMER_PASSWORD);
 
         categories.addCategory(new Category("CAT-1", "Laptops", true));
@@ -60,7 +73,7 @@ public class Main {
         categories.addCategory(new Category("CAT-3", "Books", true));
         categories.addCategory(new Category("CAT-4", "Toys", false));
 
-        users.login(ADMIN_EMAIL, ADMIN_PASSWORD);
+        authentication.login(ADMIN_EMAIL, ADMIN_PASSWORD);
         products.createProduct("ThinkPad E14", "14 inch business laptop, 16 GB RAM",
                 money("45000000"), 5, "Lenovo", List.of("thinkpad-e14.jpg"), "CAT-1");
         products.createProduct("VivoBook 15", "15.6 inch laptop for students",
@@ -73,7 +86,7 @@ public class Main {
                 money("950000"), 20, "Prentice Hall", List.of(), "CAT-3");
         products.createProduct("Effective Java", "Best practices for the Java platform",
                 money("1200000"), 15, "Addison-Wesley", List.of(), "CAT-3");
-        users.logout();
+        authentication.logout();
     }
 
     private static Money money(String amount) {

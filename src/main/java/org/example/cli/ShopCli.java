@@ -26,15 +26,18 @@ import org.example.model.Rating;
 import org.example.model.SavedAddress;
 import org.example.model.StockChange;
 import org.example.model.UserRole;
+import org.example.service.AccountService;
+import org.example.service.AddressService;
+import org.example.service.AuthenticationService;
 import org.example.service.CartService;
 import org.example.service.CategoryService;
 import org.example.service.OrderService;
+import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
 import org.example.service.ProductService;
 import org.example.service.ProfileView;
 import org.example.service.PublicReviewView;
 import org.example.service.ReviewService;
-import org.example.service.UserService;
 
 
 public class ShopCli {
@@ -45,7 +48,10 @@ public class ShopCli {
 
     private Scanner scanner;
     private PrintStream out;
-    private UserService users;
+    private AuthenticationService authentication;
+    private AccountService accounts;
+    private PasswordRecoveryService passwordRecovery;
+    private AddressService addresses;
     private CategoryService categories;
     private ProductService products;
     private CartService carts;
@@ -54,12 +60,17 @@ public class ShopCli {
     private ReviewService reviews;
     private boolean running;
 
-    public ShopCli(Scanner scanner, PrintStream out, UserService users,
-                   CategoryService categories, ProductService products, CartService carts,
-                   OrderService orders, PaymentService payments, ReviewService reviews) {
+    public ShopCli(Scanner scanner, PrintStream out, AuthenticationService authentication,
+                   AccountService accounts, PasswordRecoveryService passwordRecovery,
+                   AddressService addresses, CategoryService categories,
+                   ProductService products, CartService carts, OrderService orders,
+                   PaymentService payments, ReviewService reviews) {
         this.scanner = scanner;
         this.out = out;
-        this.users = users;
+        this.authentication = authentication;
+        this.accounts = accounts;
+        this.passwordRecovery = passwordRecovery;
+        this.addresses = addresses;
         this.categories = categories;
         this.products = products;
         this.carts = carts;
@@ -137,30 +148,30 @@ public class ShopCli {
         Optional<String> email = readOptional("E-mail (leave empty to skip)");
         Optional<String> phone = readOptional("Mobile number (leave empty to skip)");
         String password = readLine("Password (at least 8 characters)");
-        ProfileView profile = users.register(email, phone, password);
+        ProfileView profile = accounts.register(email, phone, password);
         out.println("Account " + profile.id() + " was created. You can log in now.");
     }
 
     private void login() {
         String identifier = readLine("E-mail or mobile number");
         String password = readLine("Password");
-        ProfileView profile = users.login(identifier, password);
+        ProfileView profile = authentication.login(identifier, password);
         out.println("Welcome, " + profile.fullName().orElse(profile.id()) + "!");
     }
 
     private void logout() {
-        users.logout();
+        authentication.logout();
         out.println("You have logged out.");
     }
 
     private void recoverPassword() {
         String identifier = readLine("Registered e-mail or mobile number");
-        String code = users.requestPasswordRecovery(identifier);
+        String code = passwordRecovery.requestPasswordRecovery(identifier);
         out.println("[Simulated message] Your recovery code is " + code
                 + ". It is valid for 5 minutes.");
         String enteredCode = readLine("Recovery code");
         String newPassword = readLine("New password (at least 8 characters)");
-        users.resetPassword(identifier, enteredCode, newPassword);
+        passwordRecovery.resetPassword(identifier, enteredCode, newPassword);
         out.println("Your password was changed. You can log in now.");
     }
 
@@ -179,7 +190,7 @@ public class ShopCli {
     }
 
     private void showProfile() {
-        ProfileView profile = users.getProfile();
+        ProfileView profile = accounts.getProfile();
         out.println("Id:      " + profile.id());
         out.println("Name:    " + profile.fullName().orElse("-"));
         out.println("E-mail:  " + profile.email().map(Object::toString).orElse("-"));
@@ -188,14 +199,14 @@ public class ShopCli {
     }
 
     private void editProfile() {
-        ProfileView profile = users.getProfile();
+        ProfileView profile = accounts.getProfile();
         out.println("Leave a field empty to keep its current value.");
         String name = readWithDefault("Full name", profile.fullName().orElse(""));
         String email = readWithDefault("E-mail",
                 profile.email().map(Object::toString).orElse(""));
         String phone = readWithDefault("Mobile number",
                 profile.phone().map(Object::toString).orElse(""));
-        users.updateProfile(name, Optional.of(email), Optional.of(phone));
+        accounts.updateProfile(name, Optional.of(email), Optional.of(phone));
         out.println("Your profile was updated.");
     }
 
@@ -219,7 +230,7 @@ public class ShopCli {
     }
 
     private void listAddresses() {
-        List<SavedAddress> addresses = users.getAddresses();
+        List<SavedAddress> addresses = this.addresses.getAddresses();
         if (addresses.isEmpty()) {
             out.println("You have no saved addresses.");
             return;
@@ -234,7 +245,7 @@ public class ShopCli {
         AddressDetails details = readAddressDetails();
         Optional<String> title = readOptional("Title, e.g. Home (optional)");
         boolean makeDefault = readYesNo("Make this the default address?");
-        SavedAddress address = users.addAddress(details, title, makeDefault);
+        SavedAddress address = addresses.addAddress(details, title, makeDefault);
         out.println("Address " + address.id() + " was saved.");
     }
 
@@ -244,14 +255,14 @@ public class ShopCli {
         AddressDetails details = readAddressDetails();
         Optional<String> title = readOptional("Title (optional)");
         boolean makeDefault = readYesNo("Make this the default address?");
-        users.updateAddress(id, details, title, makeDefault);
+        addresses.updateAddress(id, details, title, makeDefault);
         out.println("Address " + id + " was updated.");
     }
 
     private void deleteAddress() {
         listAddresses();
         String id = readLine("Address id to delete");
-        users.deleteAddress(id);
+        addresses.deleteAddress(id);
         out.println("Address " + id + " was deleted.");
     }
 
@@ -476,7 +487,7 @@ public class ShopCli {
 
 
     private boolean chooseShippingAddress(String orderId) {
-        List<SavedAddress> addresses = users.getAddresses();
+        List<SavedAddress> addresses = this.addresses.getAddresses();
         if (addresses.isEmpty()) {
             out.println("You have no saved address. Add one in 'My addresses', then choose it"
                     + " for order " + orderId + " in 'My orders'.");
@@ -824,10 +835,6 @@ public class ShopCli {
     }
 
     private Optional<ProfileView> currentProfile() {
-        try {
-            return Optional.of(users.getProfile());
-        } catch (IllegalStateException notLoggedIn) {
-            return Optional.empty();
-        }
+        return authentication.currentProfile();
     }
 }

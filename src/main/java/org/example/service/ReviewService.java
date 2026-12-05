@@ -6,18 +6,20 @@ import java.util.List;
 import org.example.model.Product;
 import org.example.model.Rating;
 import org.example.model.Review;
+import org.example.service.port.CurrentUserProvider;
 
 /**
  * Lets customers who bought a product review and rate it, and shows the reviews publicly.
  */
 public class ReviewService {
 
-    private final UserService users;
+    private final CurrentUserProvider currentUser;
     private final ProductService products;
     private final OrderService orders;
 
-    public ReviewService(UserService users, ProductService products, OrderService orders) {
-        this.users = users;
+    public ReviewService(CurrentUserProvider currentUser, ProductService products,
+                         OrderService orders) {
+        this.currentUser = currentUser;
         this.products = products;
         this.orders = orders;
     }
@@ -29,7 +31,7 @@ public class ReviewService {
      * @throws IllegalStateException    if the customer has not bought the product
      */
     public PublicReviewView submitReview(String productId, String text) {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         Product product = products.findProduct(productId);
         requirePurchase(customerId, productId);
         String id = productId + "-R" + (product.reviews().size() + 1);
@@ -43,7 +45,7 @@ public class ReviewService {
      * replaces the customer's previous rating of the product.
      */
     public void rateProduct(String productId, int score) {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         Product product = products.findProduct(productId);
         Rating rating = new Rating(score);
         requirePurchase(customerId, productId);

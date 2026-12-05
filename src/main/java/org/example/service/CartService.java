@@ -8,6 +8,7 @@ import org.example.model.CartItem;
 import org.example.model.Money;
 import org.example.model.Product;
 import org.example.model.Quantity;
+import org.example.service.port.CurrentUserProvider;
 
 /**
  * Manages the cart of the logged-in customer. Each customer has at most one cart.
@@ -16,12 +17,12 @@ import org.example.model.Quantity;
 public class CartService {
 
     private final Map<String, Cart> carts;
-    private final UserService users;
+    private final CurrentUserProvider currentUser;
     private final ProductService products;
 
-    public CartService(UserService users, ProductService products) {
+    public CartService(CurrentUserProvider currentUser, ProductService products) {
         this.carts = new LinkedHashMap<>();
-        this.users = users;
+        this.currentUser = currentUser;
         this.products = products;
     }
 
@@ -85,7 +86,7 @@ public class CartService {
     }
 
     private Cart cartOfCurrentCustomer() {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         Cart cart = carts.get(customerId);
         if (cart == null) {
             cart = new Cart("C-" + (carts.size() + 1), customerId);

@@ -10,6 +10,7 @@ import org.example.model.OrderStatus;
 import org.example.model.PaymentAttempt;
 import org.example.model.PaymentResult;
 import org.example.model.PaymentStatus;
+import org.example.service.port.CurrentUserProvider;
 
 /**
  * Pays orders through the payment gateway, checks the gateway result and records every
@@ -19,14 +20,15 @@ public class PaymentService {
 
     private final Map<String, PaymentAttempt> attempts;
     private final Map<String, String> transactionOwners;
-    private final UserService users;
+    private final CurrentUserProvider currentUser;
     private final OrderService orders;
     private final PaymentGateway gateway;
 
-    public PaymentService(UserService users, OrderService orders, PaymentGateway gateway) {
+    public PaymentService(CurrentUserProvider currentUser, OrderService orders,
+                          PaymentGateway gateway) {
         this.attempts = new LinkedHashMap<>();
         this.transactionOwners = new LinkedHashMap<>();
-        this.users = users;
+        this.currentUser = currentUser;
         this.orders = orders;
         this.gateway = gateway;
     }
@@ -100,7 +102,7 @@ public class PaymentService {
     }
 
     private Order getPayableOrder(String orderId) {
-        users.requireCustomerId();
+        currentUser.requireCustomerId();
         Order order = orders.getOrderDetails(orderId);
         if (order.status() == OrderStatus.PAID) {
             throw new IllegalStateException("This order is already paid.");
