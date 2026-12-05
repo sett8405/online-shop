@@ -16,6 +16,7 @@ import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.model.StockChange;
 import org.example.model.StockChangeType;
+import org.example.service.port.CurrentUserProvider;
 
 /**
  * Manages the product catalog: browsing, search, filter, sort, inventory and product
@@ -27,12 +28,12 @@ public class ProductService {
     private static final int MAX_SEARCH_LENGTH = 100;
 
     private final Map<String, Product> products;
-    private final UserService users;
+    private final CurrentUserProvider currentUser;
     private final CategoryService categories;
 
-    public ProductService(UserService users, CategoryService categories) {
+    public ProductService(CurrentUserProvider currentUser, CategoryService categories) {
         this.products = new LinkedHashMap<>();
-        this.users = users;
+        this.currentUser = currentUser;
         this.categories = categories;
     }
 
@@ -150,7 +151,7 @@ public class ProductService {
      * Returns all products (active and inactive) with their current stock. Admin only.
      */
     public List<Product> getInventory() {
-        users.requireAdminId();
+        currentUser.requireAdminId();
         List<Product> result = new ArrayList<>();
         for (Product product : products.values()) {
             result.add(copyOf(product));
@@ -166,7 +167,7 @@ public class ProductService {
      *                                  or the stock would become negative or overflow
      */
     public StockChange changeStock(String productId, int delta) {
-        String adminId = users.requireAdminId();
+        String adminId = currentUser.requireAdminId();
         Product product = findProduct(productId);
         if (delta == 0) {
             throw new IllegalArgumentException("The change must not be zero.");
@@ -184,7 +185,7 @@ public class ProductService {
      */
     public Product createProduct(String name, String description, Money price, int stock,
                                  String brand, List<String> images, String categoryId) {
-        users.requireAdminId();
+        currentUser.requireAdminId();
         categories.getCategory(categoryId);
         String id = "P-" + (products.size() + 1);
         Product product = new Product(id, name, description, price, stock, brand, images,
@@ -199,7 +200,7 @@ public class ProductService {
      */
     public void editProduct(String id, String name, String description, Money price, int stock,
                             String brand, List<String> images, String categoryId) {
-        String adminId = users.requireAdminId();
+        String adminId = currentUser.requireAdminId();
         Product product = findProduct(id);
         categories.getCategory(categoryId);
         if (stock < 0) {
@@ -222,7 +223,7 @@ public class ProductService {
      * Admin only.
      */
     public void deactivateProduct(String id) {
-        users.requireAdminId();
+        currentUser.requireAdminId();
         findProduct(id).deactivate();
     }
 

@@ -3,6 +3,7 @@ package org.example.service;
 import java.util.Optional;
 import org.example.model.Email;
 import org.example.model.PhoneNumber;
+import org.example.model.User;
 import org.example.model.UserRole;
 
 /**
@@ -23,6 +24,14 @@ public final class ProfileView {
         this.email = email;
         this.phone = phone;
         this.role = role;
+    }
+
+    /**
+     * Builds the view of a user without its password hash.
+     */
+    static ProfileView of(User user) {
+        return new ProfileView(user.id(), user.fullName(), user.email(), user.phone(),
+                user.role());
     }
 
     public String id() {

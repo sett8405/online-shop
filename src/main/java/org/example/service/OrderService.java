@@ -14,6 +14,8 @@ import org.example.model.OrderItem;
 import org.example.model.OrderStatus;
 import org.example.model.Product;
 import org.example.model.SavedAddress;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.CustomerAddressBook;
 
 /**
  * Manages checkout, the shipping address, order history and order management by the admin.
@@ -22,13 +24,16 @@ import org.example.model.SavedAddress;
 public class OrderService {
 
     private final Map<String, Order> orders;
-    private final UserService users;
+    private final CurrentUserProvider currentUser;
+    private final CustomerAddressBook addressBook;
     private final CartService carts;
     private final ProductService products;
 
-    public OrderService(UserService users, CartService carts, ProductService products) {
+    public OrderService(CurrentUserProvider currentUser, CustomerAddressBook addressBook,
+                        CartService carts, ProductService products) {
         this.orders = new LinkedHashMap<>();
-        this.users = users;
+        this.currentUser = currentUser;
+        this.addressBook = addressBook;
         this.carts = carts;
         this.products = products;
     }
@@ -41,7 +46,7 @@ public class OrderService {
      *                               have enough stock
      */
     public Order startCheckout() {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         Cart cart = carts.getCart();
         if (cart.isEmpty()) {
             throw new IllegalStateException("Your cart is empty.");
@@ -72,7 +77,7 @@ public class OrderService {
     public void selectShippingAddress(String orderId, String addressId) {
         Order order = getOwnedOrder(orderId);
         AddressDetails address = null;
-        for (SavedAddress savedAddress : users.getAddresses()) {
+        for (SavedAddress savedAddress : addressBook.getAddresses()) {
             if (savedAddress.id().equals(addressId)) {
                 address = savedAddress.details();
             }
@@ -91,7 +96,7 @@ public class OrderService {
      * Returns copies of the logged-in customer's orders.
      */
     public List<Order> getOrderHistory() {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         List<Order> result = new ArrayList<>();
         for (Order order : orders.values()) {
             if (order.customerId().equals(customerId)) {
@@ -114,7 +119,7 @@ public class OrderService {
      * Returns copies of all orders. Admin only.
      */
     public List<Order> getAllOrders() {
-        users.requireAdminId();
+        currentUser.requireAdminId();
         List<Order> result = new ArrayList<>();
         for (Order order : orders.values()) {
             result.add(copyOf(order));
@@ -176,7 +181,7 @@ public class OrderService {
     }
 
     private Order getOwnedOrder(String orderId) {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         Order order = orders.get(orderId);
         if (order == null || !order.customerId().equals(customerId)) {
             throw new IllegalArgumentException("Order not found: " + orderId);
