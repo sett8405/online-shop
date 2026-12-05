@@ -2,9 +2,7 @@ package org.example.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import org.example.model.AddressDetails;
 import org.example.model.Cart;
 import org.example.model.CartItem;
@@ -14,23 +12,37 @@ import org.example.model.OrderItem;
 import org.example.model.OrderStatus;
 import org.example.model.Product;
 import org.example.model.SavedAddress;
+import org.example.service.port.CartReader;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.CustomerAddressBook;
+import org.example.service.port.OrderPaymentHandler;
+import org.example.service.port.OrderRepository;
+import org.example.service.port.ProductRepository;
+import org.example.service.port.PurchaseHistory;
+import org.example.service.port.StockRecorder;
 
 /**
- * Manages checkout, the shipping address, order history and order management by the admin.
- * Orders are stored in memory. Every order returned to the caller is an independent copy.
+ * Manages the orders of the logged-in customer: checkout, the shipping address, order history
+ * and completing a confirmed payment. Every order returned is an independent copy.
  */
-public class OrderService {
+public class OrderService implements OrderPaymentHandler, PurchaseHistory {
 
-    private final Map<String, Order> orders;
-    private final UserService users;
-    private final CartService carts;
-    private final ProductService products;
+    private final OrderRepository orders;
+    private final CartReader cart;
+    private final ProductRepository products;
+    private final StockRecorder stock;
+    private final CustomerAddressBook addressBook;
+    private final CurrentUserProvider currentUser;
 
-    public OrderService(UserService users, CartService carts, ProductService products) {
-        this.orders = new LinkedHashMap<>();
-        this.users = users;
-        this.carts = carts;
+    public OrderService(OrderRepository orders, CartReader cart, ProductRepository products,
+                        StockRecorder stock, CustomerAddressBook addressBook,
+                        CurrentUserProvider currentUser) {
+        this.orders = orders;
+        this.cart = cart;
         this.products = products;
+        this.stock = stock;
+        this.addressBook = addressBook;
+        this.currentUser = currentUser;
     }
 
     /**
@@ -41,14 +53,14 @@ public class OrderService {
      *                               have enough stock
      */
     public Order startCheckout() {
-        String customerId = users.requireCustomerId();
-        Cart cart = carts.getCart();
-        if (cart.isEmpty()) {
+        String customerId = currentUser.requireCustomerId();
+        Cart customerCart = cart.getCart();
+        if (customerCart.isEmpty()) {
             throw new IllegalStateException("Your cart is empty.");
         }
         List<OrderItem> items = new ArrayList<>();
-        for (CartItem cartItem : cart.items().values()) {
-            Product product = products.findProduct(cartItem.productId());
+        for (CartItem cartItem : customerCart.items().values()) {
+            Product product = products.getById(cartItem.productId());
             if (!product.canFulfill(cartItem.quantity())) {
                 throw new IllegalStateException(product.name()
                         + " is not available in the requested quantity.");
@@ -56,10 +68,10 @@ public class OrderService {
             items.add(new OrderItem(product.id(), product.name(), product.price(),
                     cartItem.quantity()));
         }
-        String id = "O-" + (orders.size() + 1);
+        String id = "O-" + (orders.count() + 1);
         Order order = new Order(id, customerId, items, LocalDateTime.now());
-        orders.put(id, order);
-        return copyOf(order);
+        orders.save(order);
+        return DefensiveCopies.copyOf(order);
     }
 
     /**
@@ -72,7 +84,7 @@ public class OrderService {
     public void selectShippingAddress(String orderId, String addressId) {
         Order order = getOwnedOrder(orderId);
         AddressDetails address = null;
-        for (SavedAddress savedAddress : users.getAddresses()) {
+        for (SavedAddress savedAddress : addressBook.getAddresses()) {
             if (savedAddress.id().equals(addressId)) {
                 address = savedAddress.details();
             }
@@ -91,58 +103,24 @@ public class OrderService {
      * Returns copies of the logged-in customer's orders.
      */
     public List<Order> getOrderHistory() {
-        String customerId = users.requireCustomerId();
+        String customerId = currentUser.requireCustomerId();
         List<Order> result = new ArrayList<>();
-        for (Order order : orders.values()) {
+        for (Order order : orders.findAll()) {
             if (order.customerId().equals(customerId)) {
-                result.add(copyOf(order));
+                result.add(DefensiveCopies.copyOf(order));
             }
         }
         return result;
     }
 
-    /**
-     * Returns a copy of one of the logged-in customer's orders.
-     *
-     * @throws IllegalArgumentException if the order does not belong to the customer
-     */
+    @Override
     public Order getOrderDetails(String orderId) {
-        return copyOf(getOwnedOrder(orderId));
+        return DefensiveCopies.copyOf(getOwnedOrder(orderId));
     }
 
-    /**
-     * Returns copies of all orders. Admin only.
-     */
-    public List<Order> getAllOrders() {
-        users.requireAdminId();
-        List<Order> result = new ArrayList<>();
-        for (Order order : orders.values()) {
-            result.add(copyOf(order));
-        }
-        return result;
-    }
-
-    /**
-     * Returns copies of the orders with {@code status}. Admin only.
-     */
-    public List<Order> filterOrdersByStatus(OrderStatus status) {
-        if (status == null) {
-            throw new IllegalArgumentException("Order status is required.");
-        }
-        List<Order> result = new ArrayList<>();
-        for (Order order : getAllOrders()) {
-            if (order.status() == status) {
-                result.add(order);
-            }
-        }
-        return result;
-    }
-
-    /**
-     * Returns true if the customer has a paid order that contains the product.
-     */
+    @Override
     public boolean hasPurchased(String customerId, String productId) {
-        for (Order order : orders.values()) {
+        for (Order order : orders.findAll()) {
             if (order.customerId().equals(customerId) && order.status() == OrderStatus.PAID
                     && order.containsProduct(productId)) {
                 return true;
@@ -154,42 +132,28 @@ public class OrderService {
     /**
      * Marks an order as paid and decreases the stock of its products exactly once.
      * The stock is checked again first, so nothing changes if a product is no longer available.
-     * Called only by {@link PaymentService}.
-     *
-     * @throws IllegalStateException if the order is not payable or the stock is not enough
+     * Called only by the payment service.
      */
-    void completePayment(String orderId, String paymentId, Money amount) {
-        Order order = orders.get(orderId);
-        if (order == null) {
-            throw new IllegalArgumentException("Order not found: " + orderId);
-        }
+    @Override
+    public void completePayment(String orderId, String paymentId, Money amount) {
+        Order order = orders.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));
         for (OrderItem item : order.items()) {
-            if (!products.findProduct(item.productId()).canFulfill(item.quantity())) {
+            if (!products.getById(item.productId()).canFulfill(item.quantity())) {
                 throw new IllegalStateException(item.productName()
                         + " is no longer available in the ordered quantity.");
             }
         }
         order.markPaid(paymentId, amount, LocalDateTime.now());
         for (OrderItem item : order.items()) {
-            products.recordSale(item.productId(), item.quantity(), order.customerId());
+            stock.recordSale(item.productId(), item.quantity(), order.customerId());
         }
     }
 
     private Order getOwnedOrder(String orderId) {
-        String customerId = users.requireCustomerId();
-        Order order = orders.get(orderId);
-        if (order == null || !order.customerId().equals(customerId)) {
-            throw new IllegalArgumentException("Order not found: " + orderId);
-        }
-        return order;
-    }
-
-    private static Order copyOf(Order order) {
-        Order copy = new Order(order.id(), order.customerId(), order.items(), order.createdAt());
-        order.shippingAddress().ifPresent(copy::assignAddress);
-        if (order.status() == OrderStatus.PAID) {
-            copy.markPaid(order.confirmedPaymentId().get(), order.total(), order.paidAt().get());
-        }
-        return copy;
+        String customerId = currentUser.requireCustomerId();
+        return orders.findById(orderId)
+                .filter(order -> order.customerId().equals(customerId))
+                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));
     }
 }

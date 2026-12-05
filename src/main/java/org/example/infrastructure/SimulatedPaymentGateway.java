@@ -1,4 +1,4 @@
-package org.example.service;
+package org.example.infrastructure;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -7,6 +7,7 @@ import java.util.Random;
 import java.util.UUID;
 import org.example.model.Money;
 import org.example.model.PaymentResult;
+import org.example.service.port.PaymentGateway;
 
 /**
  * An in-memory payment gateway used instead of a real bank connection.

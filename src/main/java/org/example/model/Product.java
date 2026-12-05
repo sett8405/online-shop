@@ -15,7 +15,7 @@ import java.util.OptionalDouble;
  * {@code after() == stock}; every key of {@code ratings} is a customer id
  * (so each customer has at most one current rating).
  */
-public class Product {
+public final class Product {
 
     private final String id;
     private String name;

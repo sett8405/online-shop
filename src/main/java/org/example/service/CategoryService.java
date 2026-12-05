@@ -1,20 +1,19 @@
 package org.example.service;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import org.example.model.Category;
+import org.example.service.port.CategoryRepository;
 
 /**
- * Stores the product categories in memory and shows them.
+ * Adds and shows the product categories.
  */
 public class CategoryService {
 
-    private final Map<String, Category> categories;
+    private final CategoryRepository categories;
 
-    public CategoryService() {
-        this.categories = new LinkedHashMap<>();
+    public CategoryService(CategoryRepository categories) {
+        this.categories = categories;
     }
 
     /**
@@ -26,15 +25,15 @@ public class CategoryService {
         if (category == null) {
             throw new IllegalArgumentException("Category is required.");
         }
-        if (categories.containsKey(category.id())) {
+        if (categories.findById(category.id()).isPresent()) {
             throw new IllegalArgumentException("Category already exists: " + category.id());
         }
-        categories.put(category.id(), category);
+        categories.save(category);
     }
 
     public List<Category> getActiveCategories() {
         List<Category> result = new ArrayList<>();
-        for (Category category : categories.values()) {
+        for (Category category : categories.findAll()) {
             if (category.isActive()) {
                 result.add(category);
             }
@@ -48,10 +47,6 @@ public class CategoryService {
      * @throws IllegalArgumentException if there is no such category
      */
     public Category getCategory(String id) {
-        Category category = categories.get(id);
-        if (category == null) {
-            throw new IllegalArgumentException("Category not found: " + id);
-        }
-        return category;
+        return categories.getById(id);
     }
 }

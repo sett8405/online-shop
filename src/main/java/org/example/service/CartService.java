@@ -1,35 +1,39 @@
 package org.example.service;
 
 import java.math.BigDecimal;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import org.example.model.Cart;
 import org.example.model.CartItem;
 import org.example.model.Money;
 import org.example.model.Product;
 import org.example.model.Quantity;
+import org.example.service.port.CartReader;
+import org.example.service.port.CartRepository;
+import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductRepository;
 
 /**
  * Manages the cart of the logged-in customer. Each customer has at most one cart.
  * Adding to the cart does not reserve stock.
  */
-public class CartService {
+public class CartService implements CartReader {
 
-    private final Map<String, Cart> carts;
-    private final UserService users;
-    private final ProductService products;
+    private final CartRepository carts;
+    private final ProductRepository products;
+    private final CurrentUserProvider currentUser;
 
-    public CartService(UserService users, ProductService products) {
-        this.carts = new LinkedHashMap<>();
-        this.users = users;
+    public CartService(CartRepository carts, ProductRepository products,
+                       CurrentUserProvider currentUser) {
+        this.carts = carts;
         this.products = products;
+        this.currentUser = currentUser;
     }
 
     /**
      * Returns a copy of the logged-in customer's cart. An empty cart is created the first time.
      */
+    @Override
     public Cart getCart() {
-        return copyOf(cartOfCurrentCustomer());
+        return DefensiveCopies.copyOf(cartOfCurrentCustomer());
     }
 
     /**
@@ -38,7 +42,7 @@ public class CartService {
     public Money calculateCartTotal() {
         Money total = new Money(BigDecimal.ZERO);
         for (CartItem item : cartOfCurrentCustomer().items().values()) {
-            Product product = products.findProduct(item.productId());
+            Product product = products.getById(item.productId());
             total = total.add(product.price().multiply(item.quantity().value()));
         }
         return total;
@@ -53,7 +57,7 @@ public class CartService {
     public void addProduct(String productId, int amount) {
         Cart cart = cartOfCurrentCustomer();
         Quantity quantity = new Quantity(amount);
-        Product product = products.findProduct(productId);
+        Product product = products.getById(productId);
         Quantity finalQuantity = new Quantity(totalQuantity(cart.quantityOf(productId), amount));
         requireAvailable(product, finalQuantity);
         cart.add(productId, quantity);
@@ -72,7 +76,7 @@ public class CartService {
         if (cart.quantityOf(productId) == 0) {
             throw new IllegalArgumentException("Product is not in the cart: " + productId);
         }
-        requireAvailable(products.findProduct(productId), newQuantity);
+        requireAvailable(products.getById(productId), newQuantity);
         cart.changeQuantity(productId, newQuantity);
     }
 
@@ -85,13 +89,12 @@ public class CartService {
     }
 
     private Cart cartOfCurrentCustomer() {
-        String customerId = users.requireCustomerId();
-        Cart cart = carts.get(customerId);
-        if (cart == null) {
-            cart = new Cart("C-" + (carts.size() + 1), customerId);
-            carts.put(customerId, cart);
-        }
-        return cart;
+        String customerId = currentUser.requireCustomerId();
+        return carts.findByOwnerId(customerId).orElseGet(() -> {
+            Cart cart = new Cart("C-" + (carts.count() + 1), customerId);
+            carts.save(cart);
+            return cart;
+        });
     }
 
     private static int totalQuantity(int inCart, int added) {
@@ -110,13 +113,5 @@ public class CartService {
             throw new IllegalStateException("Not enough stock for " + product.name()
                     + ": only " + product.stock() + " left.");
         }
-    }
-
-    private static Cart copyOf(Cart cart) {
-        Cart copy = new Cart(cart.id(), cart.ownerId());
-        for (CartItem item : cart.items().values()) {
-            copy.add(item.productId(), item.quantity());
-        }
-        return copy;
     }
 }
