@@ -12,7 +12,7 @@ import java.util.Map;
  * <p>Rep invariant: for every entry {@code (key, item)} of {@code items},
  * {@code item.productId().equals(key)}; quantities are positive because of {@link Quantity}.
  */
-public class Cart {
+public final class Cart {
 
     private final String id;
     private final String ownerId;
