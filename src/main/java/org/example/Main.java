@@ -25,6 +25,7 @@ import org.example.service.CategoryService;
 import org.example.service.InventoryService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
+import org.example.service.PaymentResultVerifier;
 import org.example.service.PaymentService;
 import org.example.service.ProductManagementService;
 import org.example.service.ReviewService;
@@ -79,8 +80,9 @@ public class Main {
         CartService carts = new CartService(cartRepository, productRepository, authentication);
         OrderService orders = new OrderService(orderRepository, carts, productRepository,
                 inventory, addresses, authentication);
+        PaymentResultVerifier verifier = new PaymentResultVerifier(gateway, attemptRepository);
         PaymentService payments = new PaymentService(attemptRepository, orders, gateway,
-                authentication);
+                verifier, authentication);
         ReviewService reviews = new ReviewService(productRepository, orders, authentication);
 
         loadInitialData(accounts, authentication, categories, productManagement);
