@@ -1,9 +1,7 @@
 package org.example;
 
-import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
 import org.example.infrastructure.InMemoryCartRepository;
@@ -14,8 +12,6 @@ import org.example.infrastructure.InMemoryProductRepository;
 import org.example.infrastructure.InMemoryUserRepository;
 import org.example.infrastructure.Sha256PasswordHasher;
 import org.example.infrastructure.SimulatedPaymentGateway;
-import org.example.model.Category;
-import org.example.model.Money;
 import org.example.service.AccountService;
 import org.example.service.AddressService;
 import org.example.service.AuthenticationService;
@@ -47,15 +43,12 @@ import org.example.service.port.UserRepository;
 
 public class Main {
 
-    private static final String ADMIN_EMAIL = "admin@shop.com";
-    private static final String ADMIN_PASSWORD = "admin1234";
-    private static final String CUSTOMER_EMAIL = "customer@shop.com";
-    private static final String CUSTOMER_PASSWORD = "customer123";
-
     public static void main(String[] args) {
         ShopCli application = buildApplication();
-        System.out.println("Demo admin:    " + ADMIN_EMAIL + " / " + ADMIN_PASSWORD);
-        System.out.println("Demo customer: " + CUSTOMER_EMAIL + " / " + CUSTOMER_PASSWORD);
+        System.out.println("Demo admin:    " + DemoData.ADMIN_EMAIL + " / "
+                + DemoData.ADMIN_PASSWORD);
+        System.out.println("Demo customer: " + DemoData.CUSTOMER_EMAIL + " / "
+                + DemoData.CUSTOMER_PASSWORD);
         application.run();
     }
 
@@ -88,7 +81,7 @@ public class Main {
                 verifier, authentication);
         ReviewService reviews = new ReviewService(productRepository, orders, authentication);
 
-        loadInitialData(accounts, authentication, categories, productManagement);
+        DemoData.load(accounts, authentication, categories, productManagement);
 
         List<ProductSortStrategy> sortStrategies = List.of(new CheapestFirst(),
                 new MostExpensiveFirst(), new NewestFirst(), new MostPopularFirst(),
@@ -97,39 +90,5 @@ public class Main {
         return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
                 categories, catalog, inventory, productManagement, carts, orders,
                 orderManagement, payments, reviews, sortStrategies);
-    }
-
-    private static void loadInitialData(AccountService accounts,
-                                        AuthenticationService authentication,
-                                        CategoryService categories,
-                                        ProductManagementService products) {
-        accounts.registerAdmin(Optional.of(ADMIN_EMAIL), Optional.of("09120000000"),
-                ADMIN_PASSWORD);
-        accounts.register(Optional.of(CUSTOMER_EMAIL), Optional.of("09121111111"),
-                CUSTOMER_PASSWORD);
-
-        categories.addCategory(new Category("CAT-1", "Laptops", true));
-        categories.addCategory(new Category("CAT-2", "Mobile phones", true));
-        categories.addCategory(new Category("CAT-3", "Books", true));
-        categories.addCategory(new Category("CAT-4", "Toys", false));
-
-        authentication.login(ADMIN_EMAIL, ADMIN_PASSWORD);
-        products.createProduct("ThinkPad E14", "14 inch business laptop, 16 GB RAM",
-                money("45000000"), 5, "Lenovo", List.of("thinkpad-e14.jpg"), "CAT-1");
-        products.createProduct("VivoBook 15", "15.6 inch laptop for students",
-                money("32000000"), 3, "Asus", List.of("vivobook-15.jpg"), "CAT-1");
-        products.createProduct("Galaxy A55", "Android phone, 128 GB",
-                money("21000000"), 10, "Samsung", List.of("galaxy-a55.jpg"), "CAT-2");
-        products.createProduct("Redmi Note 13", "Android phone, 256 GB",
-                money("15500000"), 0, "Xiaomi", List.of(), "CAT-2");
-        products.createProduct("Clean Code", "A handbook of agile software craftsmanship",
-                money("950000"), 20, "Prentice Hall", List.of(), "CAT-3");
-        products.createProduct("Effective Java", "Best practices for the Java platform",
-                money("1200000"), 15, "Addison-Wesley", List.of(), "CAT-3");
-        authentication.logout();
-    }
-
-    private static Money money(String amount) {
-        return new Money(new BigDecimal(amount));
     }
 }
