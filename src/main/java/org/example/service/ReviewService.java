@@ -8,21 +8,22 @@ import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.ProductRepository;
+import org.example.service.port.PurchaseHistory;
 
 /**
  * Lets customers who bought a product review and rate it, and shows the reviews publicly.
  */
 public class ReviewService {
 
-    private final CurrentUserProvider currentUser;
     private final ProductRepository products;
-    private final OrderService orders;
+    private final PurchaseHistory purchases;
+    private final CurrentUserProvider currentUser;
 
-    public ReviewService(CurrentUserProvider currentUser, ProductRepository products,
-                         OrderService orders) {
-        this.currentUser = currentUser;
+    public ReviewService(ProductRepository products, PurchaseHistory purchases,
+                         CurrentUserProvider currentUser) {
         this.products = products;
-        this.orders = orders;
+        this.purchases = purchases;
+        this.currentUser = currentUser;
     }
 
     /**
@@ -65,7 +66,7 @@ public class ReviewService {
     }
 
     private void requirePurchase(String customerId, String productId) {
-        if (!orders.hasPurchased(customerId, productId)) {
+        if (!purchases.hasPurchased(customerId, productId)) {
             throw new IllegalStateException("Only customers who bought this product can do this.");
         }
     }

@@ -12,7 +12,7 @@ import java.util.Optional;
  * {@code defaultAddressId}, when present, is a key of {@code addresses}
  * (so a user has at most one default address).
  */
-public class User {
+public final class User {
 
     private final String id;
     private Optional<String> fullName;

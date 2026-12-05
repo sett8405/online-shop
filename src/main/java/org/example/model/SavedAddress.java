@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * One of the addresses saved by a user. Its details and title can be edited; its id cannot.
  */
-public class SavedAddress {
+public final class SavedAddress {
 
     private final String id;
     private AddressDetails details;

@@ -32,6 +32,7 @@ import org.example.service.CartService;
 import org.example.service.CatalogService;
 import org.example.service.CategoryService;
 import org.example.service.InventoryService;
+import org.example.service.OrderManagementService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
@@ -66,6 +67,7 @@ public class ShopCli {
     private ProductManagementService productManagement;
     private CartService carts;
     private OrderService orders;
+    private OrderManagementService orderManagement;
     private PaymentService payments;
     private ReviewService reviews;
     private List<ProductSortStrategy> sortStrategies;
@@ -76,7 +78,7 @@ public class ShopCli {
                    AddressService addresses, CategoryService categories,
                    CatalogService catalog, InventoryService inventory,
                    ProductManagementService productManagement, CartService carts,
-                   OrderService orders,
+                   OrderService orders, OrderManagementService orderManagement,
                    PaymentService payments, ReviewService reviews,
                    List<ProductSortStrategy> sortStrategies) {
         this.scanner = scanner;
@@ -91,6 +93,7 @@ public class ShopCli {
         this.productManagement = productManagement;
         this.carts = carts;
         this.orders = orders;
+        this.orderManagement = orderManagement;
         this.payments = payments;
         this.reviews = reviews;
         this.sortStrategies = List.copyOf(sortStrategies);
@@ -750,7 +753,7 @@ public class ShopCli {
         while (running) {
             int choice = chooseOption("Order management", "All orders", "Filter by status");
             switch (choice) {
-                case 1 -> runAction(() -> printOrderList(orders.getAllOrders()));
+                case 1 -> runAction(() -> printOrderList(orderManagement.getAllOrders()));
                 case 2 -> runAction(this::filterOrders);
                 case 0 -> {
                     return;
@@ -770,7 +773,7 @@ public class ShopCli {
         if (choice < 1 || choice > statuses.length) {
             throw new IllegalArgumentException("Unknown status.");
         }
-        printOrderList(orders.filterOrdersByStatus(statuses[choice - 1]));
+        printOrderList(orderManagement.filterOrdersByStatus(statuses[choice - 1]));
     }
 
     // ------------------------------------------------------------------ input helpers
