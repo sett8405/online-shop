@@ -1,0 +1,55 @@
+digraph "cli" {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, nodesep=0.3, ranksep=0.7,
+         splines=true, pad=0.3, newrank=true, bgcolor="white" , compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+  subgraph "cluster_root" {
+    label=<<B>package org.example</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#777777"; bgcolor="#FAFAFA";
+    "Main" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#DDDDDD" CELLPADDING="5"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#F4F4F4">+ main(args : String[]) : void  {static}<BR ALIGN="LEFT"/>- buildApplication() : ShopCli  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "DemoData" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#DDDDDD" CELLPADDING="5"><B>DemoData</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#F4F4F4">~ load(accounts, authentication, categories, products) : void  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_cli" {
+    label=<<B>package org.example.cli</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#B85C5C"; bgcolor="#FFFBFB";
+    "ShopCli" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ShopCli</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">- io : ConsoleIO<BR ALIGN="LEFT"/>- authentication : AuthenticationService<BR ALIGN="LEFT"/>- guestMenu : Menu<BR ALIGN="LEFT"/>- roleMenus : Map&lt;UserRole, Menu&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ run() : void<BR ALIGN="LEFT"/>- currentMenu() : Menu<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "Menu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>Menu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">- title : String<BR ALIGN="LEFT"/>- zeroLabel : String<BR ALIGN="LEFT"/>- labels : List&lt;String&gt;<BR ALIGN="LEFT"/>- actions : List&lt;Runnable&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ main(title, io) : Menu  {static}<BR ALIGN="LEFT"/>+ sub(title, io) : Menu  {static}<BR ALIGN="LEFT"/>+ option(label, action : Runnable) : Menu<BR ALIGN="LEFT"/>+ showOnce() : boolean<BR ALIGN="LEFT"/>+ loop() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ConsoleIO" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ConsoleIO</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">- scanner : Scanner<BR ALIGN="LEFT"/>- out : PrintStream<BR ALIGN="LEFT"/>- open : boolean<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ readLine(prompt) : String<BR ALIGN="LEFT"/>+ readInt(prompt) : int<BR ALIGN="LEFT"/>+ chooseOption(title, zeroLabel, options) : int<BR ALIGN="LEFT"/>+ readYesNo(prompt) : boolean<BR ALIGN="LEFT"/>+ readOptional(prompt) : Optional&lt;String&gt;<BR ALIGN="LEFT"/>+ readMoney(prompt) : Money<BR ALIGN="LEFT"/>+ runAction(action : Runnable) : void<BR ALIGN="LEFT"/>+ printError(message) : void<BR ALIGN="LEFT"/>+ isOpen() : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ConsoleViews" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ConsoleViews</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ DATE_FORMAT : DateTimeFormatter  {static}<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ printProducts(list) : void<BR ALIGN="LEFT"/>+ printOrderList(list) : void<BR ALIGN="LEFT"/>+ printOrderDetails(o) : void<BR ALIGN="LEFT"/>+ printAttempt(a) : void<BR ALIGN="LEFT"/>+ printReviews(list) : void<BR ALIGN="LEFT"/>+ printAddresses(list) : void<BR ALIGN="LEFT"/>+ printCategories(list) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ShopCliFactory" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ShopCliFactory</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ create(io, s : ShopServices, sorts : List&lt;ProductSortStrategy&gt;) : ShopCli  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ShopServices" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><FONT POINT-SIZE="9">«record»</FONT><BR/><B>ShopServices</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">authentication, accounts, passwordRecovery,<BR ALIGN="LEFT"/>addresses, categories, catalog, carts,<BR ALIGN="LEFT"/>orders, payments, reviews, inventory,<BR ALIGN="LEFT"/>productManagement, orderManagement<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  subgraph "cluster_menu" {
+    label=<<B>package org.example.cli.menu</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#B85C5C"; bgcolor="#FFFCFC";
+    "AccountMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>AccountMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/>+ register()<BR ALIGN="LEFT"/>+ login()<BR ALIGN="LEFT"/>+ logout()<BR ALIGN="LEFT"/>+ recoverPassword()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "AddressMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>AddressMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "CatalogMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>CatalogMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "CartMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>CartMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "OrderMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>OrderMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "PaymentMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>PaymentMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ReviewMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ReviewMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "ProductManagementMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>ProductManagementMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    "OrderManagementMenu" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F4CFCF" CELLPADDING="5"><B>OrderManagementMenu</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FDF0F0">+ open()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  }
+  "svc" [shape=folder, style=filled, fillcolor="#EAF2FB", fontsize=10, label="package org.example.service\n(application services)"];
+  "inf" [shape=folder, style=filled, fillcolor="#F6F6F6", fontsize=10, label="package org.example.infrastructure"];
+  "ShopCli" -> "Menu" [arrowhead=vee, label="guestMenu, roleMenus", headlabel="1..*", fontsize=9, labeldistance=1.6];
+  "ShopCli" -> "ConsoleIO" [arrowhead=vee, label="io", headlabel="1", fontsize=9, labeldistance=1.6];
+  "Menu" -> "ConsoleIO" [arrowhead=vee, label="io", headlabel="1", constraint=false, fontsize=9, labeldistance=1.6];
+  "ConsoleViews" -> "ConsoleIO" [arrowhead=vee, label="io", headlabel="1", fontsize=9, labeldistance=1.6];
+  "ShopCliFactory" -> "ShopCli" [arrowhead=vee, style=dashed, label="«create»", fontsize=9];
+  "ShopCliFactory" -> "ShopServices" [arrowhead=vee, style=dashed, label="«use»", fontsize=9];
+  "Main" -> "ShopCliFactory" [arrowhead=vee, style=dashed, label="«use»", fontsize=9];
+  "Main" -> "DemoData" [arrowhead=vee, style=dashed, label="«use»", fontsize=9];
+  "Main" -> "inf" [arrowhead=vee, style=dashed, label="«create»", fontsize=9];
+  "Main" -> "svc" [arrowhead=vee, style=dashed, label="«create»", fontsize=9];
+  "ShopServices" -> "svc" [arrowhead=vee, style=dashed];
+  "ShopCliFactory" -> "CatalogMenu" [arrowhead=vee, style=dashed, label="«create»", fontsize=9, lhead="cluster_menu"];
+  "OrderManagementMenu" -> "Menu" [arrowhead=vee, style=dashed, label="«use»", fontsize=9, ltail="cluster_menu"];
+  "ReviewMenu" -> "ConsoleViews" [arrowhead=vee, style=dashed, label="«use»", fontsize=9, ltail="cluster_menu"];
+  "PaymentMenu" -> "svc" [arrowhead=vee, style=dashed, label="«use»", fontsize=9, ltail="cluster_menu"];
+  note [shape=note, fontsize=9, style=filled, fillcolor="#FFFFF0", label="Each feature menu builds a sub-menu with Menu.sub(...).option(...).loop()\land calls only the services it needs:\lAccountMenu: AccountService, AuthenticationService, PasswordRecoveryService\lAddressMenu: AddressService\lCatalogMenu: CatalogService, CategoryService, ReviewService, ProductSortStrategy\lCartMenu: CartService, CatalogService\lOrderMenu: OrderService, AddressService, PaymentService\lPaymentMenu: PaymentService\lReviewMenu: ReviewService\lProductManagementMenu: InventoryService, ProductManagementService, CategoryService\lOrderManagementMenu: OrderManagementService\l"];
+  { rank=same; AccountMenu; AddressMenu; CatalogMenu; CartMenu; OrderMenu; }
+  { rank=same; PaymentMenu; ReviewMenu; ProductManagementMenu; OrderManagementMenu; }
+  AccountMenu -> PaymentMenu [style=invis]; OrderMenu -> OrderManagementMenu [style=invis];
+  { rank=same; svc; note; Menu; ConsoleViews; }
+}
