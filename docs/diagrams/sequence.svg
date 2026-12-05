@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1310" viewBox="0 0 1780 1310"><rect width="100%" height="100%" fill="white"/><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M1,1 L11,6 L1,11" fill="none" stroke="#2B2B2B" stroke-width="1.4"/></marker>
+<marker id="filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M0,1 L11,6 L0,11 z" fill="#2B2B2B"/></marker>
+<marker id="hollow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+  <path d="M1,1 L13,7 L1,13 z" fill="white" stroke="#2B2B2B" stroke-width="1.2"/></marker>
+</defs><circle cx="70" cy="38" r="7" fill="white" stroke="#2B2B2B" stroke-width="1.4"/>
+<polyline points="70,45 70,62" fill="none" stroke="#2B2B2B" stroke-width="1.3"/>
+<polyline points="59,51 81,51" fill="none" stroke="#2B2B2B" stroke-width="1.3"/>
+<polyline points="61,74 70,62 79,74" fill="none" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="70" y="88" font-family="DejaVu Sans" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B">Customer</text>
+<polyline points="70,94 70,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="154" y="30" width="152" height="46" rx="0" fill="#FDF0F0" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="230" y="58" font-family="DejaVu Sans" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">:PaymentMenu</text>
+<polyline points="230,76 230,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="314" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="390" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">payments :</text>
+<text x="390" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">PaymentService</text>
+<polyline points="390,76 390,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="474" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="550" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">currentUser :</text>
+<text x="550" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">CurrentUserProvider</text>
+<polyline points="550,76 550,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="634" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="710" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">orders :</text>
+<text x="710" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">OrderPaymentHandler</text>
+<polyline points="710,76 710,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="794" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="870" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">attempts :</text>
+<text x="870" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">PaymentAttemptRepository</text>
+<polyline points="870,76 870,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="954" y="447.0" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1030" y="465.0" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">attempt :</text>
+<text x="1030" y="481.0" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">PaymentAttempt</text>
+<polyline points="1030,493.0 1030,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="1114" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1190" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">gateway :</text>
+<text x="1190" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">PaymentGateway</text>
+<polyline points="1190,76 1190,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="1274" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1350" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">verifier :</text>
+<text x="1350" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">PaymentResultVerifier</text>
+<polyline points="1350,76 1350,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="1434" y="30" width="152" height="46" rx="0" fill="#EAF2FB" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1510" y="48" font-family="DejaVu Sans" font-size="10" text-anchor="middle" font-weight="normal" fill="#2B2B2B" text-decoration="underline">stock :</text>
+<text x="1510" y="64" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">StockRecorder</text>
+<polyline points="1510,76 1510,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="1594" y="30" width="152" height="46" rx="0" fill="#FDF0F0" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1670" y="58" font-family="DejaVu Sans" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#2B2B2B" text-decoration="underline">:ConsoleViews</text>
+<polyline points="1670,76 1670,1260" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="5,4"/>
+<polyline points="76,120 224,120" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="47.82000000000001" y="105.5" width="204.35999999999999" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="150.0" y="115" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">choose “Pay an order”, enter orderId</text>
+<rect x="224" y="150" width="12" height="1086" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="236,156 384,156" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="260.165" y="141.5" width="99.66999999999999" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="310.0" y="151" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">payOrder(orderId)</text>
+<rect x="384" y="156" width="12" height="1036" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="396,190 544,190" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="414.655" y="175.5" width="110.69" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="470.0" y="185" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">requireCustomerId()</text>
+<rect x="544" y="190" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="544,212 396,212" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="439.45" y="197.5" width="61.099999999999994" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="470.0" y="207" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">customerId</text>
+<polyline points="396,244 704,244" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="480.88" y="229.5" width="138.23999999999998" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="550.0" y="239" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">getOrderDetails(orderId)</text>
+<rect x="704" y="244" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="704,266 396,266" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="513.94" y="251.5" width="72.11999999999999" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="550.0" y="261" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">order (copy)</text>
+<path d="M402,280 h290 l10,10 v26 h-300 z" fill="#FFFFF0" stroke="#2B2B2B" stroke-width="1"/>
+<text x="408" y="295" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">[order.status() == PAID] or [!order.isPayable()]</text>
+<text x="408" y="308" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B"> → IllegalStateException (not shown)</text>
+<polyline points="396,332 864,332" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="566.39" y="317.5" width="127.21999999999998" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="630.0" y="327" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">findByOrderId(orderId)</text>
+<rect x="864" y="332" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="864,354 396,354" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="558.125" y="339.5" width="143.75" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="630.0" y="349" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">[ ]  (no earlier attempt)</text>
+<polyline points="396,386 864,386" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="607.715" y="371.5" width="44.57" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="630.0" y="381" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">count()</text>
+<rect x="864" y="386" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="864,408 396,408" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="624.245" y="393.5" width="11.51" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="630.0" y="403" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">n</text>
+<polyline points="396,470 954,470" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="522.72" y="455.5" width="314.56" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="680.0" y="465" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">«create» ("PAY-" + (n + 1), orderId, order.total(), now)</text>
+<polyline points="396,510 864,510" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="591.185" y="495.5" width="77.63" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="630.0" y="505" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">save(attempt)</text>
+<rect x="864" y="510" width="12" height="18" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="396,548 1184,548" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="715.37" y="533.5" width="149.26" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="790.0" y="543" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">process(paymentId, amount)</text>
+<rect x="1184" y="548" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="1184,570 396,570" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="726.39" y="555.5" width="127.21999999999998" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="790.0" y="565" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">result : PaymentResult</text>
+<rect x="270" y="596" width="1470" height="562" rx="0" fill="none" stroke="#2B2B2B" stroke-width="1.2"/>
+<path d="M270,614 h38 l8,-8 v-10" fill="#F4F4F4" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="276" y="609" font-family="DejaVu Sans" font-size="10" text-anchor="start" font-weight="bold" fill="#2B2B2B">alt</text>
+<text x="326" y="610" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">[!result.successful()]</text>
+<polyline points="270,658 1740,658" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="7,4"/>
+<text x="278" y="672" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">[else]</text>
+<polyline points="396,634 1024,634" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="563.74" y="619.5" width="292.52" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="710.0" y="629" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">recordResult(result, false, now)   → status = FAILED</text>
+<rect x="1024" y="634" width="12" height="16" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="396,692 1344,692" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="798.125" y="677.5" width="143.75" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="870.0" y="687" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">verify(paymentId, result)</text>
+<rect x="1344" y="692" width="12" height="120" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="1344,722 876,722" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="1054.655" y="707.5" width="110.69" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="1110.0" y="717" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">findById(paymentId)</text>
+<polyline points="1344,750 1196,750" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="1228.43" y="735.5" width="83.14" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="1270.0" y="745" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">verify(result)</text>
+<rect x="1184" y="750" width="12" height="18" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="1196,768 1344,768" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="1255.98" y="753.5" width="28.04" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="1270.0" y="763" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">true</text>
+<polyline points="1344,796 876,796" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="1002.31" y="781.5" width="215.38" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="1110.0" y="791" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">findAll()   (transaction not used yet)</text>
+<path d="M1362,812 h240 l10,10 v26 h-250 z" fill="#FFFFF0" stroke="#2B2B2B" stroke-width="1"/>
+<text x="1368" y="827" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">also checks paymentId, transactionId</text>
+<text x="1368" y="840" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">and paidAmount == attempt.amount()</text>
+<polyline points="396,848 704,848" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="417.515" y="833.5" width="264.96999999999997" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="550.0" y="843" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">completePayment(orderId, paymentId, paidAmount)</text>
+<rect x="704" y="848" width="12" height="170" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="716,876 746,876 746,894 722,894" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="749" y="878.5" width="160.28" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="752" y="888.0" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">re-check stock of every item</text>
+<polyline points="716,910 746,910 746,928 722,928" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="749" y="912.5" width="215.38" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="752" y="922.0" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">order.markPaid(paymentId, amount, now)</text>
+<rect x="670" y="950" width="915" height="62" rx="0" fill="none" stroke="#2B2B2B" stroke-width="1.2"/>
+<path d="M670,968 h46 l8,-8 v-10" fill="#F4F4F4" stroke="#2B2B2B" stroke-width="1.2"/>
+<text x="676" y="963" font-family="DejaVu Sans" font-size="10" text-anchor="start" font-weight="bold" fill="#2B2B2B">loop</text>
+<text x="734" y="964" font-family="DejaVu Sans" font-size="9.5" text-anchor="start" font-weight="normal" fill="#2B2B2B">[for each OrderItem]</text>
+<polyline points="716,986 1504,986" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="988.535" y="971.5" width="242.92999999999998" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="1110.0" y="981" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">recordSale(productId, quantity, customerId)</text>
+<rect x="1504" y="986" width="12" height="16" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="396,1046 1024,1046" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="558.23" y="1031.5" width="303.53999999999996" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="710.0" y="1041" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">recordResult(result, true, now)   → status = CONFIRMED</text>
+<rect x="1024" y="1046" width="12" height="16" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<path d="M500,1072 h550 l10,10 v39 h-560 z" fill="#FFFFF0" stroke="#2B2B2B" stroke-width="1"/>
+<text x="506" y="1087" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">If verify(...) or completePayment(...) throws: recordResult(result, false, now)</text>
+<text x="506" y="1100" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">→ status = NOT_CONFIRMED, then IllegalStateException("Payment was not confirmed: …")</text>
+<text x="506" y="1113" font-family="DejaVu Sans" font-size="9" text-anchor="start" font-weight="normal" fill="#2B2B2B">is thrown; ConsoleIO.runAction(...) prints it as an error.</text>
+<polyline points="384,1182 236,1182" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="265.675" y="1167.5" width="88.64999999999999" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="310.0" y="1177" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">copy of attempt</text>
+<polyline points="236,1208 1664,1208" fill="none" stroke="#2B2B2B" stroke-width="1.3" marker-end="url(#filled)"/>
+<rect x="889.145" y="1193.5" width="121.71" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="950.0" y="1203" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">printAttempt(attempt)</text>
+<rect x="1664" y="1208" width="12" height="22" rx="0" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.2"/>
+<polyline points="1664,1230 76,1230" fill="none" stroke="#2B2B2B" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<rect x="726.495" y="1215.5" width="287.01" height="12.825000000000001" fill="white" opacity="0.92"/>
+<text x="870.0" y="1225" font-family="DejaVu Sans" font-size="9.5" text-anchor="middle" font-weight="normal" fill="#2B2B2B">“Payment PAY-n for order O-n: CONFIRMED / FAILED …”</text></svg>

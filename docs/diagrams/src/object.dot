@@ -1,0 +1,40 @@
+digraph "objects" {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, nodesep=0.25, ranksep=0.7,
+         splines=true, pad=0.3, newrank=true, bgcolor="white" ];
+  node  [fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+  "ur" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>userRepository : InMemoryUserRepository</B></U></TD></TR></TABLE>>];
+  "pr" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>productRepository : InMemoryProductRepository</B></U></TD></TR></TABLE>>];
+  "cr" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>cartRepository : InMemoryCartRepository</B></U></TD></TR></TABLE>>];
+  "or" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>orderRepository : InMemoryOrderRepository</B></U></TD></TR></TABLE>>];
+  "ar" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>attemptRepository : InMemoryPaymentAttemptRepository</B></U></TD></TR></TABLE>>];
+  "catr" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>categoryRepository : InMemoryCategoryRepository</B></U></TD></TR></TABLE>>];
+  "u2" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>customer : User</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "U-2"<BR ALIGN="LEFT"/>email = customer@shop.com<BR ALIGN="LEFT"/>phone = 09121111111<BR ALIGN="LEFT"/>role = CUSTOMER<BR ALIGN="LEFT"/>defaultAddressId = "A-1"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "a1" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>home : SavedAddress</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "A-1"<BR ALIGN="LEFT"/>title = "Home"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "ad" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>address : AddressDetails</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">recipientName = "Ali"<BR ALIGN="LEFT"/>phone = 09123334444<BR ALIGN="LEFT"/>country = "Iran"<BR ALIGN="LEFT"/>city = "Tehran"<BR ALIGN="LEFT"/>addressLine = "Valiasr St"<BR ALIGN="LEFT"/>postalCode = "1234567890"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "c1" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>cart : Cart</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "C-1"<BR ALIGN="LEFT"/>ownerId = "U-2"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "ci" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>cartLine : CartItem</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">productId = "P-3"<BR ALIGN="LEFT"/>quantity = 2<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "p3" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>galaxy : Product</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "P-3"<BR ALIGN="LEFT"/>name = "Galaxy A55"<BR ALIGN="LEFT"/>price = 21000000<BR ALIGN="LEFT"/>stock = 8<BR ALIGN="LEFT"/>brand = "Samsung"<BR ALIGN="LEFT"/>categoryId = "CAT-2"<BR ALIGN="LEFT"/>active = true<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "cat2" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>phones : Category</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "CAT-2"<BR ALIGN="LEFT"/>name = "Mobile phones"<BR ALIGN="LEFT"/>active = true<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "sc" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>sale : StockChange</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "P-3-S1"<BR ALIGN="LEFT"/>type = SALE<BR ALIGN="LEFT"/>amount = 2<BR ALIGN="LEFT"/>before = 10<BR ALIGN="LEFT"/>after = 8<BR ALIGN="LEFT"/>actorId = "U-2"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "o1" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>order : Order</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "O-1"<BR ALIGN="LEFT"/>customerId = "U-2"<BR ALIGN="LEFT"/>total = 42000000<BR ALIGN="LEFT"/>status = PAID<BR ALIGN="LEFT"/>confirmedPaymentId = "PAY-1"<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "oi" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>orderLine : OrderItem</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">productId = "P-3"<BR ALIGN="LEFT"/>productName = "Galaxy A55"<BR ALIGN="LEFT"/>unitPrice = 21000000<BR ALIGN="LEFT"/>quantity = 2<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "pa" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>payment : PaymentAttempt</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">id = "PAY-1"<BR ALIGN="LEFT"/>orderId = "O-1"<BR ALIGN="LEFT"/>amount = 42000000<BR ALIGN="LEFT"/>status = CONFIRMED<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "res" [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#333333"><TR><TD BGCOLOR="#F6E3B4" CELLPADDING="5"><U><B>gatewayResult : PaymentResult</B></U></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#FFFDF5">paymentId = "PAY-1"<BR ALIGN="LEFT"/>transactionId = "TX-…"<BR ALIGN="LEFT"/>paidAmount = 42000000<BR ALIGN="LEFT"/>successful = true<BR ALIGN="LEFT"/>message = "Payment completed (simulated)."<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  "ur" -> "u2" [arrowhead=none, label="users", fontsize=9];
+  "u2" -> "a1" [arrowhead=none, label="addresses", fontsize=9];
+  "a1" -> "ad" [arrowhead=none, label="details", fontsize=9];
+  "cr" -> "c1" [arrowhead=none, label="cartsByOwner", fontsize=9];
+  "c1" -> "ci" [arrowhead=none, label="items", fontsize=9];
+  "pr" -> "p3" [arrowhead=none, label="products", fontsize=9];
+  "p3" -> "sc" [arrowhead=none, label="stockHistory", fontsize=9];
+  "catr" -> "cat2" [arrowhead=none, label="categories", fontsize=9];
+  "or" -> "o1" [arrowhead=none, label="orders", fontsize=9];
+  "o1" -> "oi" [arrowhead=none, label="items", fontsize=9];
+  "o1" -> "ad" [arrowhead=none, label="shippingAddress", fontsize=9];
+  "ar" -> "pa" [arrowhead=none, label="attempts", fontsize=9];
+  "pa" -> "res" [arrowhead=none, label="result", fontsize=9];
+  note [shape=note, fontsize=9, style=filled, fillcolor="#FFFFF0", label="Snapshot after: customer U-2 adds 2 x Galaxy A55 to the cart, checks out,\lchooses address A-1 and pays; the simulated gateway confirms PAY-1.\lThe cart is not cleared by checkout (as in the code). The order and the saved\laddress share the same immutable AddressDetails object.\lIds such as categoryId / productId / orderId are plain values, not links.\lOther demo objects (admin U-1, products P-1..P-6 except P-3, ...) are omitted.\l"];
+  { rank=same; ur; cr; pr; catr; or; ar; }
+  { rank=same; note; ad; }
+}
