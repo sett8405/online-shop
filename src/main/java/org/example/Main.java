@@ -3,7 +3,10 @@ package org.example;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Scanner;
+import org.example.cli.ConsoleIO;
 import org.example.cli.ShopCli;
+import org.example.cli.ShopCliFactory;
+import org.example.cli.ShopServices;
 import org.example.infrastructure.InMemoryCartRepository;
 import org.example.infrastructure.InMemoryCategoryRepository;
 import org.example.infrastructure.InMemoryOrderRepository;
@@ -41,6 +44,11 @@ import org.example.service.port.PaymentGateway;
 import org.example.service.port.ProductRepository;
 import org.example.service.port.UserRepository;
 
+/**
+ * Entry point and composition root: the only place that knows the concrete classes. It builds
+ * the in-memory infrastructure, gives it to the services through their interfaces (DIP),
+ * loads the demo data and starts the console application.
+ */
 public class Main {
 
     public static void main(String[] args) {
@@ -54,23 +62,24 @@ public class Main {
 
     private static ShopCli buildApplication() {
         UserRepository userRepository = new InMemoryUserRepository();
+        CategoryRepository categoryRepository = new InMemoryCategoryRepository();
+        ProductRepository productRepository = new InMemoryProductRepository();
+        CartRepository cartRepository = new InMemoryCartRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();
+        PaymentAttemptRepository attemptRepository = new InMemoryPaymentAttemptRepository();
         PasswordHasher hasher = new Sha256PasswordHasher();
+        PaymentGateway gateway = new SimulatedPaymentGateway();
+
         AuthenticationService authentication = new AuthenticationService(userRepository, hasher);
         AccountService accounts = new AccountService(userRepository, hasher, authentication);
         PasswordRecoveryService recovery = new PasswordRecoveryService(userRepository, hasher);
         AddressService addresses = new AddressService(userRepository, authentication);
-        ProductRepository productRepository = new InMemoryProductRepository();
-        CategoryRepository categoryRepository = new InMemoryCategoryRepository();
         CategoryService categories = new CategoryService(categoryRepository);
         CatalogService catalog = new CatalogService(productRepository, categoryRepository);
         InventoryService inventory = new InventoryService(productRepository, authentication);
         ProductManagementService productManagement =
                 new ProductManagementService(productRepository, categoryRepository,
                         authentication);
-        CartRepository cartRepository = new InMemoryCartRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();
-        PaymentAttemptRepository attemptRepository = new InMemoryPaymentAttemptRepository();
-        PaymentGateway gateway = new SimulatedPaymentGateway();
         CartService carts = new CartService(cartRepository, productRepository, authentication);
         OrderService orders = new OrderService(orderRepository, carts, productRepository,
                 inventory, addresses, authentication);
@@ -86,9 +95,10 @@ public class Main {
         List<ProductSortStrategy> sortStrategies = List.of(new CheapestFirst(),
                 new MostExpensiveFirst(), new NewestFirst(), new MostPopularFirst(),
                 new HighestRatedFirst());
-        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-        return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
-                categories, catalog, inventory, productManagement, carts, orders,
-                orderManagement, payments, reviews, sortStrategies);
+        ShopServices services = new ShopServices(authentication, accounts, recovery, addresses,
+                categories, catalog, carts, orders, payments, reviews, inventory,
+                productManagement, orderManagement);
+        ConsoleIO io = new ConsoleIO(new Scanner(System.in, StandardCharsets.UTF_8), System.out);
+        return ShopCliFactory.create(io, services, sortStrategies);
     }
 }
