@@ -13,6 +13,7 @@ import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.model.StockChange;
 import org.example.model.StockChangeType;
+import org.example.service.catalog.ProductFilter;
 import org.example.service.catalog.ProductSortStrategy;
 import org.example.service.port.CategoryRepository;
 import org.example.service.port.CurrentUserProvider;
@@ -86,30 +87,16 @@ public class ProductService {
     }
 
     /**
-     * Returns the active products that match every given filter. Empty filters are ignored.
-     * A product with no rating does not match a minimum rating.
-     *
-     * @throws IllegalArgumentException if the category does not exist or minPrice > maxPrice
+     * Returns the active products that match every given filter. No filter means all active
+     * products.
      */
-    public List<Product> filterProducts(Optional<String> categoryId, Optional<Money> minPrice,
-                                        Optional<Money> maxPrice, Optional<String> brand,
-                                        Optional<Rating> minRating, boolean onlyInStock) {
-        categoryId.ifPresent(categories::getById);
-        if (minPrice.isPresent() && maxPrice.isPresent()
-                && minPrice.get().compareTo(maxPrice.get()) > 0) {
-            throw new IllegalArgumentException("Minimum price cannot be more than maximum price.");
+    public List<Product> filterProducts(List<ProductFilter> filters) {
+        if (filters == null) {
+            throw new IllegalArgumentException("Filters are required.");
         }
         List<Product> result = new ArrayList<>();
         for (Product product : getActiveProducts()) {
-            boolean matches = categoryId.map(id -> id.equals(product.categoryId())).orElse(true)
-                    && minPrice.map(min -> product.price().compareTo(min) >= 0).orElse(true)
-                    && maxPrice.map(max -> product.price().compareTo(max) <= 0).orElse(true)
-                    && brand.map(name -> name.trim().equalsIgnoreCase(product.brand()))
-                            .orElse(true)
-                    && minRating.map(min -> product.averageRating().orElse(0) >= min.score())
-                            .orElse(true)
-                    && (!onlyInStock || product.stock() > 0);
-            if (matches) {
+            if (filters.stream().allMatch(filter -> filter.matches(product))) {
                 result.add(product);
             }
         }

@@ -37,6 +37,12 @@ import org.example.service.ProductService;
 import org.example.service.ProfileView;
 import org.example.service.PublicReviewView;
 import org.example.service.ReviewService;
+import org.example.service.catalog.BrandFilter;
+import org.example.service.catalog.CategoryFilter;
+import org.example.service.catalog.InStockFilter;
+import org.example.service.catalog.MinimumRatingFilter;
+import org.example.service.catalog.PriceRangeFilter;
+import org.example.service.catalog.ProductFilter;
 import org.example.service.catalog.ProductSortStrategy;
 
 
@@ -330,8 +336,18 @@ public class ShopCli {
         Optional<Rating> minRating = readOptional("Minimum rating (1-5)")
                 .map(text -> new Rating(Integer.parseInt(text)));
         boolean onlyInStock = readYesNo("Only products in stock?");
-        printProducts(products.filterProducts(categoryId, minPrice, maxPrice, brand, minRating,
-                onlyInStock));
+
+        List<ProductFilter> filters = new ArrayList<>();
+        categoryId.ifPresent(id -> filters.add(new CategoryFilter(categories.getCategory(id))));
+        if (minPrice.isPresent() || maxPrice.isPresent()) {
+            filters.add(new PriceRangeFilter(minPrice, maxPrice));
+        }
+        brand.ifPresent(name -> filters.add(new BrandFilter(name)));
+        minRating.ifPresent(rating -> filters.add(new MinimumRatingFilter(rating)));
+        if (onlyInStock) {
+            filters.add(new InStockFilter());
+        }
+        printProducts(products.filterProducts(filters));
     }
 
     private void sortProducts() {
