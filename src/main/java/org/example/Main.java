@@ -6,7 +6,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
+import org.example.infrastructure.InMemoryCartRepository;
 import org.example.infrastructure.InMemoryCategoryRepository;
+import org.example.infrastructure.InMemoryOrderRepository;
+import org.example.infrastructure.InMemoryPaymentAttemptRepository;
 import org.example.infrastructure.InMemoryProductRepository;
 import org.example.infrastructure.InMemoryUserRepository;
 import org.example.infrastructure.Sha256PasswordHasher;
@@ -31,8 +34,12 @@ import org.example.service.catalog.MostExpensiveFirst;
 import org.example.service.catalog.MostPopularFirst;
 import org.example.service.catalog.NewestFirst;
 import org.example.service.catalog.ProductSortStrategy;
+import org.example.service.port.CartRepository;
 import org.example.service.port.CategoryRepository;
+import org.example.service.port.OrderRepository;
 import org.example.service.port.PasswordHasher;
+import org.example.service.port.PaymentAttemptRepository;
+import org.example.service.port.PaymentGateway;
 import org.example.service.port.ProductRepository;
 import org.example.service.port.UserRepository;
 
@@ -65,12 +72,16 @@ public class Main {
         ProductManagementService productManagement =
                 new ProductManagementService(productRepository, categoryRepository,
                         authentication);
-        CartService carts = new CartService(authentication, productRepository);
-        OrderService orders = new OrderService(authentication, addresses, carts,
-                productRepository, inventory);
-        PaymentService payments =
-                new PaymentService(authentication, orders, new SimulatedPaymentGateway());
-        ReviewService reviews = new ReviewService(authentication, productRepository, orders);
+        CartRepository cartRepository = new InMemoryCartRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();
+        PaymentAttemptRepository attemptRepository = new InMemoryPaymentAttemptRepository();
+        PaymentGateway gateway = new SimulatedPaymentGateway();
+        CartService carts = new CartService(cartRepository, productRepository, authentication);
+        OrderService orders = new OrderService(orderRepository, carts, productRepository,
+                inventory, addresses, authentication);
+        PaymentService payments = new PaymentService(attemptRepository, orders, gateway,
+                authentication);
+        ReviewService reviews = new ReviewService(productRepository, orders, authentication);
 
         loadInitialData(accounts, authentication, categories, productManagement);
 
