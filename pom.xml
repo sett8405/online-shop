@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>online-shop</name>
-    <description>Online shop - phase 1, part 2 (layered implementation)</description>
+    <description>Online shop - phase 2 (SOLID refactoring)</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
