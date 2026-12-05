@@ -23,6 +23,12 @@ import org.example.service.PaymentService;
 import org.example.service.ProductService;
 import org.example.service.ReviewService;
 import org.example.service.SimulatedPaymentGateway;
+import org.example.service.catalog.CheapestFirst;
+import org.example.service.catalog.HighestRatedFirst;
+import org.example.service.catalog.MostExpensiveFirst;
+import org.example.service.catalog.MostPopularFirst;
+import org.example.service.catalog.NewestFirst;
+import org.example.service.catalog.ProductSortStrategy;
 import org.example.service.port.CategoryRepository;
 import org.example.service.port.PasswordHasher;
 import org.example.service.port.ProductRepository;
@@ -62,9 +68,12 @@ public class Main {
 
         loadInitialData(accounts, authentication, categories, products);
 
+        List<ProductSortStrategy> sortStrategies = List.of(new CheapestFirst(),
+                new MostExpensiveFirst(), new NewestFirst(), new MostPopularFirst(),
+                new HighestRatedFirst());
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
-                categories, products, carts, orders, payments, reviews);
+                categories, products, carts, orders, payments, reviews, sortStrategies);
     }
 
     private static void loadInitialData(AccountService accounts,

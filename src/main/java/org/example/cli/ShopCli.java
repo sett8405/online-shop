@@ -21,7 +21,6 @@ import org.example.model.PaymentResult;
 import org.example.model.PaymentStatus;
 import org.example.model.PhoneNumber;
 import org.example.model.Product;
-import org.example.model.ProductSortOption;
 import org.example.model.Rating;
 import org.example.model.SavedAddress;
 import org.example.model.StockChange;
@@ -38,6 +37,7 @@ import org.example.service.ProductService;
 import org.example.service.ProfileView;
 import org.example.service.PublicReviewView;
 import org.example.service.ReviewService;
+import org.example.service.catalog.ProductSortStrategy;
 
 
 public class ShopCli {
@@ -58,13 +58,15 @@ public class ShopCli {
     private OrderService orders;
     private PaymentService payments;
     private ReviewService reviews;
+    private List<ProductSortStrategy> sortStrategies;
     private boolean running;
 
     public ShopCli(Scanner scanner, PrintStream out, AuthenticationService authentication,
                    AccountService accounts, PasswordRecoveryService passwordRecovery,
                    AddressService addresses, CategoryService categories,
                    ProductService products, CartService carts, OrderService orders,
-                   PaymentService payments, ReviewService reviews) {
+                   PaymentService payments, ReviewService reviews,
+                   List<ProductSortStrategy> sortStrategies) {
         this.scanner = scanner;
         this.out = out;
         this.authentication = authentication;
@@ -77,6 +79,7 @@ public class ShopCli {
         this.orders = orders;
         this.payments = payments;
         this.reviews = reviews;
+        this.sortStrategies = List.copyOf(sortStrategies);
     }
 
 
@@ -332,16 +335,15 @@ public class ShopCli {
     }
 
     private void sortProducts() {
-        ProductSortOption[] options = ProductSortOption.values();
-        String[] names = new String[options.length];
-        for (int i = 0; i < options.length; i++) {
-            names[i] = options[i].name();
+        String[] names = new String[sortStrategies.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = sortStrategies.get(i).name();
         }
         int choice = chooseOption("Sort by", names);
-        if (choice < 1 || choice > options.length) {
+        if (choice < 1 || choice > sortStrategies.size()) {
             throw new IllegalArgumentException("Unknown sort option.");
         }
-        printProducts(products.sortProducts(options[choice - 1]));
+        printProducts(products.sortProducts(sortStrategies.get(choice - 1)));
     }
 
     private void showCategories() {

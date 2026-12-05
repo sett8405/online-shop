@@ -2,19 +2,18 @@ package org.example.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.example.model.Category;
 import org.example.model.Money;
 import org.example.model.Product;
-import org.example.model.ProductSortOption;
 import org.example.model.Quantity;
 import org.example.model.Rating;
 import org.example.model.Review;
 import org.example.model.StockChange;
 import org.example.model.StockChangeType;
+import org.example.service.catalog.ProductSortStrategy;
 import org.example.service.port.CategoryRepository;
 import org.example.service.port.CurrentUserProvider;
 import org.example.service.port.ProductRepository;
@@ -118,15 +117,14 @@ public class ProductService {
     }
 
     /**
-     * Returns the active products sorted by {@code option}.
-     * Popularity is the number of customers who rated the product.
+     * Returns the active products in the order of {@code strategy}.
      */
-    public List<Product> sortProducts(ProductSortOption option) {
-        if (option == null) {
+    public List<Product> sortProducts(ProductSortStrategy strategy) {
+        if (strategy == null) {
             throw new IllegalArgumentException("Sort option is required.");
         }
         List<Product> result = getActiveProducts();
-        result.sort(comparatorFor(option));
+        result.sort(strategy.comparator());
         return result;
     }
 
@@ -272,24 +270,6 @@ public class ProductService {
         String categoryName = categories.getById(product.categoryId()).name();
         return String.join(" ", product.name(), product.description(), product.brand(),
                 categoryName).toLowerCase();
-    }
-
-    private static Comparator<Product> comparatorFor(ProductSortOption option) {
-        switch (option) {
-            case CHEAPEST:
-                return Comparator.comparing(Product::price, Money::compareTo);
-            case MOST_EXPENSIVE:
-                return Comparator.comparing(Product::price, Money::compareTo).reversed();
-            case NEWEST:
-                return Comparator.comparing(Product::createdAt).reversed();
-            case MOST_POPULAR:
-                return Comparator.comparingInt((Product p) -> p.ratings().size()).reversed();
-            case HIGHEST_RATED:
-                return Comparator.comparingDouble((Product p) -> p.averageRating().orElse(0))
-                        .reversed();
-            default:
-                throw new IllegalArgumentException("Unknown sort option: " + option);
-        }
     }
 
     /**
