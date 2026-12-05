@@ -16,11 +16,13 @@ import org.example.service.AccountService;
 import org.example.service.AddressService;
 import org.example.service.AuthenticationService;
 import org.example.service.CartService;
+import org.example.service.CatalogService;
 import org.example.service.CategoryService;
+import org.example.service.InventoryService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
-import org.example.service.ProductService;
+import org.example.service.ProductManagementService;
 import org.example.service.ReviewService;
 import org.example.service.SimulatedPaymentGateway;
 import org.example.service.catalog.CheapestFirst;
@@ -58,27 +60,33 @@ public class Main {
         ProductRepository productRepository = new InMemoryProductRepository();
         CategoryRepository categoryRepository = new InMemoryCategoryRepository();
         CategoryService categories = new CategoryService(categoryRepository);
-        ProductService products =
-                new ProductService(productRepository, categoryRepository, authentication);
-        CartService carts = new CartService(authentication, products);
-        OrderService orders = new OrderService(authentication, addresses, carts, products);
+        CatalogService catalog = new CatalogService(productRepository, categoryRepository);
+        InventoryService inventory = new InventoryService(productRepository, authentication);
+        ProductManagementService productManagement =
+                new ProductManagementService(productRepository, categoryRepository,
+                        authentication);
+        CartService carts = new CartService(authentication, productRepository);
+        OrderService orders = new OrderService(authentication, addresses, carts,
+                productRepository, inventory);
         PaymentService payments =
                 new PaymentService(authentication, orders, new SimulatedPaymentGateway());
-        ReviewService reviews = new ReviewService(authentication, products, orders);
+        ReviewService reviews = new ReviewService(authentication, productRepository, orders);
 
-        loadInitialData(accounts, authentication, categories, products);
+        loadInitialData(accounts, authentication, categories, productManagement);
 
         List<ProductSortStrategy> sortStrategies = List.of(new CheapestFirst(),
                 new MostExpensiveFirst(), new NewestFirst(), new MostPopularFirst(),
                 new HighestRatedFirst());
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         return new ShopCli(scanner, System.out, authentication, accounts, recovery, addresses,
-                categories, products, carts, orders, payments, reviews, sortStrategies);
+                categories, catalog, inventory, productManagement, carts, orders, payments, reviews,
+                sortStrategies);
     }
 
     private static void loadInitialData(AccountService accounts,
                                         AuthenticationService authentication,
-                                        CategoryService categories, ProductService products) {
+                                        CategoryService categories,
+                                        ProductManagementService products) {
         accounts.registerAdmin(Optional.of(ADMIN_EMAIL), Optional.of("09120000000"),
                 ADMIN_PASSWORD);
         accounts.register(Optional.of(CUSTOMER_EMAIL), Optional.of("09121111111"),

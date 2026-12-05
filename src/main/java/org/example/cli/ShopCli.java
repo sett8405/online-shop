@@ -29,11 +29,13 @@ import org.example.service.AccountService;
 import org.example.service.AddressService;
 import org.example.service.AuthenticationService;
 import org.example.service.CartService;
+import org.example.service.CatalogService;
 import org.example.service.CategoryService;
+import org.example.service.InventoryService;
 import org.example.service.OrderService;
 import org.example.service.PasswordRecoveryService;
 import org.example.service.PaymentService;
-import org.example.service.ProductService;
+import org.example.service.ProductManagementService;
 import org.example.service.ProfileView;
 import org.example.service.PublicReviewView;
 import org.example.service.ReviewService;
@@ -59,7 +61,9 @@ public class ShopCli {
     private PasswordRecoveryService passwordRecovery;
     private AddressService addresses;
     private CategoryService categories;
-    private ProductService products;
+    private CatalogService catalog;
+    private InventoryService inventory;
+    private ProductManagementService productManagement;
     private CartService carts;
     private OrderService orders;
     private PaymentService payments;
@@ -70,7 +74,9 @@ public class ShopCli {
     public ShopCli(Scanner scanner, PrintStream out, AuthenticationService authentication,
                    AccountService accounts, PasswordRecoveryService passwordRecovery,
                    AddressService addresses, CategoryService categories,
-                   ProductService products, CartService carts, OrderService orders,
+                   CatalogService catalog, InventoryService inventory,
+                   ProductManagementService productManagement, CartService carts,
+                   OrderService orders,
                    PaymentService payments, ReviewService reviews,
                    List<ProductSortStrategy> sortStrategies) {
         this.scanner = scanner;
@@ -80,7 +86,9 @@ public class ShopCli {
         this.passwordRecovery = passwordRecovery;
         this.addresses = addresses;
         this.categories = categories;
-        this.products = products;
+        this.catalog = catalog;
+        this.inventory = inventory;
+        this.productManagement = productManagement;
         this.carts = carts;
         this.orders = orders;
         this.payments = payments;
@@ -292,7 +300,7 @@ public class ShopCli {
             int choice = chooseOption("Products", "All products", "Product details",
                     "Search", "Filter", "Sort", "Categories", "Products of a category");
             switch (choice) {
-                case 1 -> runAction(() -> printProducts(products.getActiveProducts()));
+                case 1 -> runAction(() -> printProducts(catalog.getActiveProducts()));
                 case 2 -> runAction(this::showProductDetails);
                 case 3 -> runAction(this::searchProducts);
                 case 4 -> runAction(this::filterProducts);
@@ -308,7 +316,7 @@ public class ShopCli {
     }
 
     private void showProductDetails() {
-        Product product = products.getProductDetails(readLine("Product id"));
+        Product product = catalog.getProductDetails(readLine("Product id"));
         out.println("Id:          " + product.id());
         out.println("Name:        " + product.name());
         out.println("Description: " + product.description());
@@ -323,7 +331,7 @@ public class ShopCli {
     }
 
     private void searchProducts() {
-        List<Product> found = products.searchProducts(readLine("Search text"));
+        List<Product> found = catalog.searchProducts(readLine("Search text"));
         printProducts(found);
     }
 
@@ -347,7 +355,7 @@ public class ShopCli {
         if (onlyInStock) {
             filters.add(new InStockFilter());
         }
-        printProducts(products.filterProducts(filters));
+        printProducts(catalog.filterProducts(filters));
     }
 
     private void sortProducts() {
@@ -359,7 +367,7 @@ public class ShopCli {
         if (choice < 1 || choice > sortStrategies.size()) {
             throw new IllegalArgumentException("Unknown sort option.");
         }
-        printProducts(products.sortProducts(sortStrategies.get(choice - 1)));
+        printProducts(catalog.sortProducts(sortStrategies.get(choice - 1)));
     }
 
     private void showCategories() {
@@ -374,7 +382,7 @@ public class ShopCli {
 
     private void showCategoryProducts() {
         showCategories();
-        printProducts(products.getProductsByCategory(readLine("Category id")));
+        printProducts(catalog.getProductsByCategory(readLine("Category id")));
     }
 
     private void printProducts(List<Product> list) {
@@ -431,7 +439,7 @@ public class ShopCli {
 
     private String describeCartItem(CartItem item) {
         try {
-            Product product = products.getProductDetails(item.productId());
+            Product product = catalog.getProductDetails(item.productId());
             Money subtotal = product.price().multiply(item.quantity().value());
             return item.productId() + " | " + product.name() + " | " + item.quantity()
                     + " x " + product.price() + " = " + subtotal;
@@ -660,7 +668,7 @@ public class ShopCli {
     }
 
     private void showInventory() {
-        for (Product product : products.getInventory()) {
+        for (Product product : inventory.getInventory()) {
             out.println(product.id() + " | " + product.name() + " | stock " + product.stock()
                     + " | " + (product.active() ? "active" : "inactive"));
         }
@@ -675,8 +683,8 @@ public class ShopCli {
         List<String> images = readImages("Image addresses, separated by commas (optional)");
         showCategories();
         String categoryId = readLine("Category id");
-        Product product = products.createProduct(name, description, price, stock, brand, images,
-                categoryId);
+        Product product = productManagement.createProduct(name, description, price, stock,
+                brand, images, categoryId);
         out.println("Product " + product.id() + " was created.");
     }
 
@@ -691,15 +699,16 @@ public class ShopCli {
         String imagesText = readWithDefault("Images (comma separated)",
                 String.join(",", current.images()));
         String categoryId = readWithDefault("Category id", current.categoryId());
-        products.editProduct(current.id(), name, description, new Money(new BigDecimal(priceText)),
-                Integer.parseInt(stockText), brand, splitImages(imagesText), categoryId);
+        productManagement.editProduct(current.id(), name, description,
+                new Money(new BigDecimal(priceText)), Integer.parseInt(stockText), brand,
+                splitImages(imagesText), categoryId);
         out.println("Product " + current.id() + " was updated.");
     }
 
     private void deactivateProduct() {
         String id = readLine("Product id");
         if (readYesNo("Deactivate product " + id + "?")) {
-            products.deactivateProduct(id);
+            productManagement.deactivateProduct(id);
             out.println("Product " + id + " is inactive now.");
         }
     }
@@ -710,7 +719,7 @@ public class ShopCli {
         if (amount <= 0) {
             throw new IllegalArgumentException("The amount must be a positive number.");
         }
-        StockChange change = products.changeStock(productId, increase ? amount : -amount);
+        StockChange change = inventory.changeStock(productId, increase ? amount : -amount);
         out.println("Stock changed from " + change.before() + " to " + change.after() + ".");
     }
 
@@ -729,7 +738,7 @@ public class ShopCli {
     }
 
     private Product findInInventory(String productId) {
-        for (Product product : products.getInventory()) {
+        for (Product product : inventory.getInventory()) {
             if (product.id().equals(productId)) {
                 return product;
             }

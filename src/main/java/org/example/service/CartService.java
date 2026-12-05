@@ -9,6 +9,7 @@ import org.example.model.Money;
 import org.example.model.Product;
 import org.example.model.Quantity;
 import org.example.service.port.CurrentUserProvider;
+import org.example.service.port.ProductRepository;
 
 /**
  * Manages the cart of the logged-in customer. Each customer has at most one cart.
@@ -18,9 +19,9 @@ public class CartService {
 
     private final Map<String, Cart> carts;
     private final CurrentUserProvider currentUser;
-    private final ProductService products;
+    private final ProductRepository products;
 
-    public CartService(CurrentUserProvider currentUser, ProductService products) {
+    public CartService(CurrentUserProvider currentUser, ProductRepository products) {
         this.carts = new LinkedHashMap<>();
         this.currentUser = currentUser;
         this.products = products;
@@ -39,7 +40,7 @@ public class CartService {
     public Money calculateCartTotal() {
         Money total = new Money(BigDecimal.ZERO);
         for (CartItem item : cartOfCurrentCustomer().items().values()) {
-            Product product = products.findProduct(item.productId());
+            Product product = products.getById(item.productId());
             total = total.add(product.price().multiply(item.quantity().value()));
         }
         return total;
@@ -54,7 +55,7 @@ public class CartService {
     public void addProduct(String productId, int amount) {
         Cart cart = cartOfCurrentCustomer();
         Quantity quantity = new Quantity(amount);
-        Product product = products.findProduct(productId);
+        Product product = products.getById(productId);
         Quantity finalQuantity = new Quantity(totalQuantity(cart.quantityOf(productId), amount));
         requireAvailable(product, finalQuantity);
         cart.add(productId, quantity);
@@ -73,7 +74,7 @@ public class CartService {
         if (cart.quantityOf(productId) == 0) {
             throw new IllegalArgumentException("Product is not in the cart: " + productId);
         }
-        requireAvailable(products.findProduct(productId), newQuantity);
+        requireAvailable(products.getById(productId), newQuantity);
         cart.changeQuantity(productId, newQuantity);
     }
 
