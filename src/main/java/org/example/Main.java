@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 import org.example.cli.ShopCli;
+import org.example.infrastructure.InMemoryUserRepository;
 import org.example.infrastructure.Sha256PasswordHasher;
 import org.example.model.Category;
 import org.example.model.Money;
@@ -33,7 +34,8 @@ public class Main {
     }
 
     private static ShopCli buildApplication() {
-        UserService users = new UserService(new Sha256PasswordHasher());
+        UserService users = new UserService(new InMemoryUserRepository(),
+                new Sha256PasswordHasher());
         CategoryService categories = new CategoryService();
         ProductService products = new ProductService(users, categories);
         CartService carts = new CartService(users, products);

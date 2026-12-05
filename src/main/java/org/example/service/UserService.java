@@ -16,6 +16,7 @@ import org.example.model.SavedAddress;
 import org.example.model.User;
 import org.example.model.UserRole;
 import org.example.service.port.PasswordHasher;
+import org.example.service.port.UserRepository;
 
 /**
  * Manages accounts, the login session, profiles, password recovery and saved addresses.
@@ -27,14 +28,14 @@ public class UserService {
     private static final int RESET_CODE_BOUND = 1_000_000;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private final Map<String, User> users;
+    private final UserRepository users;
     private final PasswordHasher hasher;
     private Optional<String> currentUserId;
     private final Map<String, String> resetCodes;
     private final Map<String, Instant> resetExpiry;
 
-    public UserService(PasswordHasher hasher) {
-        this.users = new LinkedHashMap<>();
+    public UserService(UserRepository users, PasswordHasher hasher) {
+        this.users = users;
         this.hasher = hasher;
         this.currentUserId = Optional.empty();
         this.resetCodes = new LinkedHashMap<>();
@@ -72,7 +73,7 @@ public class UserService {
         if (isBlank(identifier) || isBlank(password)) {
             throw new IllegalArgumentException("Login identifier and password are required.");
         }
-        Optional<User> user = findByIdentifier(identifier);
+        Optional<User> user = users.findByIdentifier(identifier);
         if (user.isEmpty() || !hasher.matches(password, user.get().passwordHash())) {
             throw new IllegalArgumentException("Login information is incorrect.");
         }
@@ -122,7 +123,7 @@ public class UserService {
      * @throws IllegalArgumentException if no account has this e-mail or mobile number
      */
     public String requestPasswordRecovery(String identifier) {
-        User user = findByIdentifier(identifier)
+        User user = users.findByIdentifier(identifier)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "No account is registered with this e-mail or mobile number."));
         String code = String.format("%06d", RANDOM.nextInt(RESET_CODE_BOUND));
@@ -138,7 +139,7 @@ public class UserService {
      * @throws IllegalArgumentException if the account, the code or the new password is invalid
      */
     public void resetPassword(String identifier, String code, String newPassword) {
-        User user = findByIdentifier(identifier)
+        User user = users.findByIdentifier(identifier)
                 .orElseThrow(() -> new IllegalArgumentException("Account not found."));
         String expectedCode = resetCodes.get(user.id());
         Instant expiry = resetExpiry.get(user.id());
@@ -220,10 +221,10 @@ public class UserService {
         }
         requireUniqueContact(newEmail, newPhone, "");
         PasswordPolicy.requireValid(password);
-        String id = "U-" + (users.size() + 1);
+        String id = "U-" + (users.count() + 1);
         User user = new User(id, Optional.empty(), newEmail, newPhone, hasher.hash(password),
                 role, LocalDateTime.now());
-        users.put(id, user);
+        users.save(user);
         return toView(user);
     }
 
@@ -231,7 +232,8 @@ public class UserService {
         if (currentUserId.isEmpty()) {
             throw new IllegalStateException("Please log in first.");
         }
-        return users.get(currentUserId.get());
+        return users.findById(currentUserId.get())
+                .orElseThrow(() -> new IllegalStateException("Please log in first."));
     }
 
     private User requireCustomer() {
@@ -242,26 +244,9 @@ public class UserService {
         return user;
     }
 
-    private Optional<User> findByIdentifier(String identifier) {
-        if (isBlank(identifier)) {
-            return Optional.empty();
-        }
-        String text = identifier.trim();
-        for (User user : users.values()) {
-            boolean emailMatches = user.email().isPresent()
-                    && user.email().get().value().equalsIgnoreCase(text);
-            boolean phoneMatches = user.phone().isPresent()
-                    && user.phone().get().value().equals(text);
-            if (emailMatches || phoneMatches) {
-                return Optional.of(user);
-            }
-        }
-        return Optional.empty();
-    }
-
     private void requireUniqueContact(Optional<Email> email, Optional<PhoneNumber> phone,
                                       String exceptUserId) {
-        for (User user : users.values()) {
+        for (User user : users.findAll()) {
             if (user.id().equals(exceptUserId)) {
                 continue;
             }
