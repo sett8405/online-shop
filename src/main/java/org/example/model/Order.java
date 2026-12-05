@@ -13,7 +13,7 @@ import java.util.Optional;
  * subtotals; {@code status == PAID} exactly when {@code paidAt} and {@code confirmedPaymentId}
  * are present; {@code status != DRAFT} exactly when {@code shippingAddress} is present.
  */
-public class Order {
+public final class Order {
 
     private final String id;
     private final String customerId;

@@ -6,10 +6,10 @@ import java.util.Optional;
 /**
  * One attempt to pay an order. A retry is a new attempt.
  */
-public class PaymentAttempt {
+public final class PaymentAttempt {
 
     private final String id;
-    private String orderId;
+    private final String orderId;
     private final Money amount;
     private PaymentStatus status;
     private Optional<PaymentResult> result;
